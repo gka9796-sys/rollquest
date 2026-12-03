@@ -162,7 +162,8 @@
     // 마감은 해당 날짜 23:59:59 KST로 계산
     var end = new Date(endDateStr + "T23:59:59+09:00").getTime();
     var diff = end - now;
-    return Math.ceil(diff / 86400000);
+    // 보수적으로 내림: 남은 "온전한 날" 기준으로 계산해 필요 판 수를 과소평가하지 않음
+    return Math.floor(diff / 86400000);
   }
   function dayLabel(offsetDays, now){
     var d = new Date(now + offsetDays * 86400000);
