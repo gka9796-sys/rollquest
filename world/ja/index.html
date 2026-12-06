@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuestHub — LoL・TFT ミッショントラッカー（ファン試作）</title>
+<meta name="description" content="League of Legends と TFT のバトルパス・イベントミッションを1画面にまとめる試作ツール。1分アンケートで次の開発を決めます。">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuestHub">
+<meta property="og:title" content="QuestHub — LoL・TFT ミッショントラッカー（ファン試作）">
+<meta property="og:description" content="League of Legends と TFT のバトルパス・イベントミッションを1画面にまとめる試作ツール。1分アンケートで次の開発を決めます。">
+<meta property="og:url" content="https://gka9796-sys.github.io/rollquest/world/ja/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gka9796-sys.github.io/rollquest/world/ja/">
+  <link rel="alternate" hreflang="en" href="https://gka9796-sys.github.io/rollquest/world/en/">
+  <link rel="alternate" hreflang="ko" href="https://gka9796-sys.github.io/rollquest/world/ko/">
+  <link rel="alternate" hreflang="ja" href="https://gka9796-sys.github.io/rollquest/world/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://gka9796-sys.github.io/rollquest/world/zh-cn/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://gka9796-sys.github.io/rollquest/world/zh-tw/">
+  <link rel="alternate" hreflang="es" href="https://gka9796-sys.github.io/rollquest/world/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://gka9796-sys.github.io/rollquest/world/pt-br/">
+  <link rel="alternate" hreflang="vi" href="https://gka9796-sys.github.io/rollquest/world/vi/">
+  <link rel="alternate" hreflang="fr" href="https://gka9796-sys.github.io/rollquest/world/fr/">
+  <link rel="alternate" hreflang="de" href="https://gka9796-sys.github.io/rollquest/world/de/">
+  <link rel="alternate" hreflang="ru" href="https://gka9796-sys.github.io/rollquest/world/ru/">
+  <link rel="alternate" hreflang="tr" href="https://gka9796-sys.github.io/rollquest/world/tr/">
+  <link rel="alternate" hreflang="pl" href="https://gka9796-sys.github.io/rollquest/world/pl/">
+  <link rel="alternate" hreflang="th" href="https://gka9796-sys.github.io/rollquest/world/th/">
+  <link rel="alternate" hreflang="x-default" href="https://gka9796-sys.github.io/rollquest/world/en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236c8cff'/%3E%3Cpath d='M20 34l7 7 17-18' fill='none' stroke='%230b0f17' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0f17;--soft:#0f1520;--surf:#141b26;--line:#24303f;--text:#e9eef7;--muted:#9aa8bd;--dim:#7c8ba1;--accent:#6c8cff;--mint:#37e0a4;--amber:#ffc26b;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 480px at 84% -10%,rgba(108,140,255,.20),transparent 62%),radial-gradient(700px 400px at 4% 2%,rgba(55,224,164,.10),transparent 60%),var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.2px}
+.mark{width:26px;height:26px;border-radius:8px;background:var(--accent);display:grid;place-items:center;flex:none}
+.mark svg{width:15px;height:15px}
+.brand small{display:block;font-weight:600;font-size:11.5px;color:var(--dim);letter-spacing:0}
+.spacer{flex:1}
+select{background:var(--surf);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;font-family:inherit}
+.hero{padding:56px 0 40px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--amber);background:rgba(255,194,107,.10);border:1px solid rgba(255,194,107,.28);border-radius:999px;padding:6px 12px;margin:0 0 18px}
+h1{font-size:clamp(29px,5.2vw,50px);line-height:1.16;letter-spacing:-1.3px;margin:0 0 18px;font-weight:850}
+h1 .hl{color:var(--accent)}
+.lead{font-size:17.5px;color:#c6d0e0;margin:0 0 26px;max-width:44em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:750;font-size:15.5px;padding:13px 20px;border-radius:11px;border:1px solid var(--line);background:var(--surf);color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#08101f}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:#06150f}
+.btn:hover{filter:brightness(1.07)}
+.micro{font-size:13px;color:var(--dim);margin:0}
+section{padding:34px 0}
+h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.6px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--surf),var(--soft));border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h3{margin:0 0 7px;font-size:16.5px;letter-spacing:-.2px}
+.card p{margin:0;font-size:14.5px;color:var(--muted)}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(108,140,255,.16);color:#a9baff;font-size:13px;font-weight:800;margin-bottom:10px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.note{font-size:14px;color:var(--amber);background:rgba(255,194,107,.08);border:1px solid rgba(255,194,107,.25);border-radius:10px;padding:11px 13px;margin:0 0 16px}
+details.q{border:1px solid var(--line);border-radius:12px;padding:0;margin:0 0 9px;background:var(--soft)}
+details.q summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.q summary::-webkit-details-marker{display:none}
+details.q .qn{color:var(--accent);font-weight:850;flex:none}
+details.q ol{margin:2px 0 14px;padding-left:44px;color:var(--muted);font-size:14.5px}
+details.q ol li{margin:3px 0}
+.privacy ul{padding-left:20px;color:var(--muted);font-size:15px}
+.privacy li{margin:7px 0}
+.disc{font-size:12.8px;color:var(--dim);border-top:1px solid var(--line);padding:18px 0 8px;line-height:1.65}
+footer.site{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 44px;color:var(--dim);font-size:13px}
+footer.site .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.langs a{font-size:12.5px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft)}
+.langs a[aria-current]{border-color:var(--accent);color:#c9d4ff}
+.tag{display:inline-block;font-size:11.5px;font-weight:750;color:var(--mint);border:1px solid rgba(55,224,164,.35);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.grid-choose{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:11px}
+.grid-choose a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:700}
+.grid-choose a span{color:var(--dim);font-weight:600;font-size:12.5px}
+@media(max-width:640px){.hero{padding:38px 0 26px}select{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="https://gka9796-sys.github.io/rollquest/world/ja/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f17" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.2 4.2L19 6.6"/></svg></span><span>QuestHub<small>LoL · TFT mission tracker</small></span></a>
+  <span class="spacer"></span>
+  <label for="lang-switch" style="font-size:12.5px;color:#7c8ba1">言語</label>
+  <select id="lang-switch" aria-label="言語">
+        <option value="https://gka9796-sys.github.io/rollquest/world/en/">English</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/ko/">한국어</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/ja/" selected>日本語</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/zh-cn/">简体中文</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/zh-tw/">繁體中文</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/es/">Español</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/pt-br/">Português (BR)</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/vi/">Tiếng Việt</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/fr/">Français</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/de/">Deutsch</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/ru/">Русский</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/tr/">Türkçe</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/pl/">Polski</option>
+        <option value="https://gka9796-sys.github.io/rollquest/world/th/">ไทย</option>
+  </select>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">ファンによる試作 · Riot Games 公式ではありません</p>
+    <h1>バトルパスとイベントミッションを、<br><span class="hl">クライアントの外で1画面に。</span></h1>
+    <p class="lead">QuestHub は、League of Legends と Teamfight Tactics のミッション、イベント期限、バトルパスの進行度を1画面で見られるようにする開発中の試作です。いまはアイデアを検証している段階で、1分アンケートが次に作るものを決めます。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeT_jK37prePDWz_kis_ILXwX2u6yiqC4rvBX6UDWjXFxKjyg/viewform?usp=pp_url&lang=ja" target="_blank" rel="noopener noreferrer" data-keep>1分アンケートに答える →</a>
+      <a class="btn mint" href="../../app.html?lang=ja" data-keep>デモを開く</a>
+      <a class="btn" href="../../bxp/?lang=ja" data-keep>バトルパス計算機</a>
+    </div>
+    <p class="micro">7問 · 約1分 · 匿名。アカウント・ニックネーム・スクリーンショットは不要です。 <span class="tag">試作段階</span></p>
+  </section>
+
+  <section>
+    <h2>できること</h2>
+    <div class="grid">
+      <div class="card"><span class="num">1</span><h3>1枚のミッションボード</h3><p>デイリー・ウィークリー・イベントミッションの進行度、報酬、期限を1画面に集約。クライアントを行き来する必要がありません。</p></div>
+      <div class="card"><span class="num">2</span><h3>端末内で動くスクリーンショット読み取り</h3><p>ミッション画面のキャプチャを入れると、オープンソースの OCR がブラウザ内だけで文字を読み取ります。画像は送信されません。</p></div>
+      <div class="card"><span class="num">3</span><h3>バトルパスのペース計算機</h3><p>48ティア・1ティア500 BXP を前提に、期限まで1日何試合必要かを計算します。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>登録なしですぐ試せます</h2>
+    <p class="sub">デモはブラウザ内だけで動作し、記録は端末にのみ保存されます。リリース済みの製品ではなく試作です。</p>
+    <div class="cta">
+      <a class="btn mint" href="../../app.html?lang=ja" data-keep>デモを開く →</a>
+      <a class="btn" href="../../scanner.html?lang=ja" data-keep>端末内で動くスクリーンショット読み取り</a>
+      <a class="btn" href="../../bxp/?lang=ja" data-keep>バトルパス計算機</a>
+    </div>
+  </section>
+
+  <section id="survey">
+    <h2>次の一歩を決めるのにご協力ください</h2>
+    <p class="sub">アンケートフォームは現在韓国語のみです。下に7問を日本語に訳したので、フォームでは同じ選択肢を選んでください。</p>
+    <div class="panel">
+      <p class="note">フォームの選択肢と同じ順番です。6問目は同意の選択、7問目（メール）は任意です。</p>
+      <h3 style="margin:0 0 12px;font-size:16px">アンケートの7問</h3>
+      <details class="q"><summary><span class="qn">1</span><span>この30日間にプレイしたゲームは？</span></summary>
+        <ol><li>League of Legends</li><li>Teamfight Tactics</li><li>両方</li><li>どちらもしていない</li></ol>
+      </details>
+      <details class="q"><summary><span class="qn">2</span><span>この30日間で、ミッションやイベント報酬を取り逃したことは何回ありましたか？</span></summary>
+        <ol><li>ない</li><li>1回</li><li>2〜3回</li><li>4回以上</li><li>覚えていない</li></ol>
+      </details>
+      <details class="q"><summary><span class="qn">3</span><span>直近でミッションやイベントの情報をどうやって確認しましたか？</span></summary>
+        <ol><li>ゲームクライアント</li><li>コミュニティや検索</li><li>メモや別のツール</li><li>特に確認していない</li><li>その他</li></ol>
+      </details>
+      <details class="q"><summary><span class="qn">4</span><span>直近で一番不便だったことは？</span></summary>
+        <ol><li>ミッション条件</li><li>進行度</li><li>イベント期限</li><li>報酬</li><li>ゲームごとに情報が分散している</li><li>特に不便はなかった</li><li>その他</li></ol>
+      </details>
+      <details class="q"><summary><span class="qn">5</span><span>自分で選んだスクリーンショットからミッション候補を読み取り、内容を確認して保存できる無料機能があったら使いたいですか？</span></summary>
+        <ol><li>とても使いたい</li><li>使いたい</li><li>どちらでもない</li><li>あまり使わない</li><li>まったく使わない</li></ol>
+      </details>
+      <details class="q"><summary><span class="qn">6</span><span>任意の同意：メールを無料ベータまたはリリース案内の1回だけに使い、調査終了後30日以内に削除することに同意します。</span></summary>
+        <ol><li>同意する</li><li>同意しない（メールなしで送信）</li></ol>
+      </details>
+      <details class="q"><summary><span class="qn">7</span><span>ベータ案内用メール（任意）</span></summary>
+      </details>
+      <div class="cta" style="margin-top:16px">
+        <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeT_jK37prePDWz_kis_ILXwX2u6yiqC4rvBX6UDWjXFxKjyg/viewform?usp=pp_url&lang=ja" target="_blank" rel="noopener noreferrer" data-keep>アンケートを開く（韓国語フォーム） →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <h2>個人情報と、正直な説明</h2>
+    <ul>
+      <li>ゲームアカウント連携、ニックネーム、Riot ID は受け取りません。パスワードも聞きません。</li>
+      <li>デモで試したスクリーンショットはブラウザ内で処理され、アップロードされません。</li>
+      <li>アンケートの回答は匿名で集計し、需要の検証にのみ使います。メールは任意で、ベータ案内1回にのみ使用します。</li>
+    </ul>
+  </section>
+
+  <p class="disc">QuestHub は個人が作る非営利の試作です。Riot Games が運営・後援するものではなく、提携関係もありません。League of Legends と Teamfight Tactics は Riot Games, Inc. の商標です。</p>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row"><span>QuestHub · 2026年12月6日 更新</span><span>試作段階</span></div>
+  <div class="langs"><a href="https://gka9796-sys.github.io/rollquest/world/en/" hreflang="en">English</a> · <a href="https://gka9796-sys.github.io/rollquest/world/ko/" hreflang="ko">한국어</a> · <a href="https://gka9796-sys.github.io/rollquest/world/ja/" hreflang="ja" aria-current="true">日本語</a> · <a href="https://gka9796-sys.github.io/rollquest/world/zh-cn/" hreflang="zh-Hans">简体中文</a> · <a href="https://gka9796-sys.github.io/rollquest/world/zh-tw/" hreflang="zh-Hant">繁體中文</a> · <a href="https://gka9796-sys.github.io/rollquest/world/es/" hreflang="es">Español</a> · <a href="https://gka9796-sys.github.io/rollquest/world/pt-br/" hreflang="pt-BR">Português (BR)</a> · <a href="https://gka9796-sys.github.io/rollquest/world/vi/" hreflang="vi">Tiếng Việt</a> · <a href="https://gka9796-sys.github.io/rollquest/world/fr/" hreflang="fr">Français</a> · <a href="https://gka9796-sys.github.io/rollquest/world/de/" hreflang="de">Deutsch</a> · <a href="https://gka9796-sys.github.io/rollquest/world/ru/" hreflang="ru">Русский</a> · <a href="https://gka9796-sys.github.io/rollquest/world/tr/" hreflang="tr">Türkçe</a> · <a href="https://gka9796-sys.github.io/rollquest/world/pl/" hreflang="pl">Polski</a> · <a href="https://gka9796-sys.github.io/rollquest/world/th/" hreflang="th">ไทย</a></div>
+</div></footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var keep=['src','utm_source','utm_medium','utm_campaign','utm_content'];
+  var saved={};
+  try{saved=JSON.parse(sessionStorage.getItem('qh_params')||'{}')}catch(e){saved={}}
+  keep.forEach(function(k){ if(q.get(k)) saved[k]=q.get(k); });
+  try{sessionStorage.setItem('qh_params',JSON.stringify(saved))}catch(e){}
+  function withParams(href){
+    if(!href||href.charAt(0)==='#'||href.indexOf('mailto:')===0) return href;
+    try{
+      var u=new URL(href,location.href);
+      Object.keys(saved).forEach(function(k){ if(!u.searchParams.get(k)) u.searchParams.set(k,saved[k]); });
+      return u.toString();
+    }catch(e){ return href; }
+  }
+  document.querySelectorAll('a[data-keep]').forEach(function(a){
+    var base=a.getAttribute('href');
+    a.setAttribute('href',withParams(base));
+    a.setAttribute('data-base',base);
+  });
+  var sel=document.getElementById('lang-switch');
+  if(sel){ sel.addEventListener('change',function(){
+    var u=new URL(sel.value,location.href);
+    Object.keys(saved).forEach(function(k){ u.searchParams.set(k,saved[k]); });
+    location.href=u.toString();
+  });}
+})();
+</script>
+</body>
+</html>

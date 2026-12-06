@@ -1,0 +1,86 @@
+{
+ "en": {
+  "slug": "en",
+  "name": "English",
+  "html_lang": "en",
+  "title": "QuestHub — LoL & TFT mission tracker (fan prototype)"
+ },
+ "ko": {
+  "slug": "ko",
+  "name": "한국어",
+  "html_lang": "ko",
+  "title": "롤퀘스트 (QuestHub) — 롤·롤체 미션 트래커 (팬 시제품)"
+ },
+ "ja": {
+  "slug": "ja",
+  "name": "日本語",
+  "html_lang": "ja",
+  "title": "QuestHub — LoL・TFT ミッショントラッカー（ファン試作）"
+ },
+ "zh-Hans": {
+  "slug": "zh-cn",
+  "name": "简体中文",
+  "html_lang": "zh-Hans",
+  "title": "QuestHub — LoL／TFT 任务追踪器（粉丝原型）"
+ },
+ "zh-Hant": {
+  "slug": "zh-tw",
+  "name": "繁體中文",
+  "html_lang": "zh-Hant",
+  "title": "QuestHub — LoL／TFT 任務追蹤器（粉絲原型）"
+ },
+ "es": {
+  "slug": "es",
+  "name": "Español",
+  "html_lang": "es",
+  "title": "QuestHub — rastreador de misiones de LoL y TFT (prototipo de fans)"
+ },
+ "pt-BR": {
+  "slug": "pt-br",
+  "name": "Português (BR)",
+  "html_lang": "pt-BR",
+  "title": "QuestHub — rastreador de missões de LoL e TFT (protótipo de fã)"
+ },
+ "vi": {
+  "slug": "vi",
+  "name": "Tiếng Việt",
+  "html_lang": "vi",
+  "title": "QuestHub — công cụ theo dõi nhiệm vụ LoL & TFT (bản thử nghiệm của fan)"
+ },
+ "fr": {
+  "slug": "fr",
+  "name": "Français",
+  "html_lang": "fr",
+  "title": "QuestHub — suivi des missions LoL et TFT (prototype de fan)"
+ },
+ "de": {
+  "slug": "de",
+  "name": "Deutsch",
+  "html_lang": "de",
+  "title": "QuestHub — Missions-Tracker für LoL und TFT (Fan-Prototyp)"
+ },
+ "ru": {
+  "slug": "ru",
+  "name": "Русский",
+  "html_lang": "ru",
+  "title": "QuestHub — трекер заданий LoL и TFT (фанатский прототип)"
+ },
+ "tr": {
+  "slug": "tr",
+  "name": "Türkçe",
+  "html_lang": "tr",
+  "title": "QuestHub — LoL ve TFT görev takipçisi (hayran prototipi)"
+ },
+ "pl": {
+  "slug": "pl",
+  "name": "Polski",
+  "html_lang": "pl",
+  "title": "QuestHub — tracker misji LoL i TFT (prototyp fanowski)"
+ },
+ "th": {
+  "slug": "th",
+  "name": "ไทย",
+  "html_lang": "th",
+  "title": "QuestHub — ตัวติดตามภารกิจ LoL และ TFT (ต้นแบบโดยแฟนเกม)"
+ }
+}
