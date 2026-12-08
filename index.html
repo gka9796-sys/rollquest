@@ -146,9 +146,10 @@
   .nav a { text-decoration: none; white-space: nowrap; }
   .nav a:hover { color: var(--text); }
   .header-btns { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  /* 본문 폭이 1080px로 고정이라 내비를 5개로 유지한다(나머지는 스크롤로 도달) */
+  .nav .nav-opt { display: none; }
   @media (max-width: 1280px) {
     .nav { gap: 13px; font-size: .84rem; }
-    .nav .nav-opt { display: none; }
   }
   @media (min-width: 940px) {
     .nav { display: flex; margin-left: auto; }
