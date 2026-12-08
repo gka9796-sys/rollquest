@@ -730,6 +730,7 @@
 
     <nav class="nav" aria-label="주요 섹션">
       <a href="#demo">MVP 체험</a>
+      <a href="#when">언제 쓰나</a>
       <a href="#problem">문제</a>
       <a href="#answer">해결</a>
       <a href="#scanner">스크린샷 인식</a>
@@ -762,8 +763,8 @@
         </h1>
 
         <p class="lead">
-          롤 이벤트와 배틀패스 미션이 <strong>언제 끝나는지</strong>, <strong>내가 뭘 남겼는지</strong>를
-          클라이언트를 켜지 않고도 볼 수 있게 만드는 프로젝트입니다.
+          게임을 켜기 전 <strong>1분</strong>. 롤 이벤트와 배틀패스 미션이 <strong>언제 끝나는지</strong>,
+          <strong>오늘 몇 판이면 되는지</strong>를 클라이언트를 켜지 않고 확인하는 도구입니다.
           지금은 아이디어를 검증하는 단계이고, 아래 1분 설문이 제품의 방향을 정합니다.
         </p>
 
@@ -845,7 +846,7 @@
           </a>
           <a class="btn btn-ghost" href="scanner.html">스크린샷으로 미션 추가</a>
         </div>
-        <p class="demo-note">체험판은 라이엇 공식 데이터를 불러오지 않습니다. 미션은 직접 체크하는 방식입니다.</p>
+        <p class="demo-note">체험판은 라이엇 공식 데이터를 불러오지 않습니다. 미션은 직접 체크하는 방식입니다. 화면 맨 위 <b>‘오늘 1분’ 카드</b>는 오늘 날짜 기준으로 남은 목표·마감 D-day·필요 판수·일일 리셋을 다시 계산합니다.</p>
 
         <ul class="stats">
           <li><b>9개</b><span>체험판 기본 미션</span></li>
@@ -859,11 +860,66 @@
 
   <hr class="divider">
 
+  <!-- ================= WHEN ================= -->
+  <section id="when" aria-labelledby="when-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="sec-num"><b>01</b> 언제 여는가</p>
+        <h2 id="when-title">하루 종일 켜 두는 서비스가 아닙니다. 게임 전 1분, 세 번 엽니다</h2>
+        <p>대상과 사용 순간을 먼저 좁혔습니다. 이 세 순간이 아니면 열 이유가 없는 도구입니다.</p>
+      </div>
+
+      <div class="cards c3">
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+          <h3>① 패스를 산 첫날 — 목표 정하기</h3>
+          <p>이번 패스에서 어디까지 갈지 정하고, 남은 기간에 하루 몇 판이면 되는지 한 번 계산합니다. 5분이면 끝납니다.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg></span>
+          <h3>② 매일 게임 전 — 오늘 것만 보기</h3>
+          <p>클라이언트를 켜기 전에 오늘 남은 목표와 일일 리셋까지 남은 시간을 확인합니다. 30초.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></svg></span>
+          <h3>③ 마감 사흘 전 — 갈 수 있나 판단</h3>
+          <p>남은 판수와 하루에 가능한 판을 비교해, 목표를 낮출지 몰아서 할지 정합니다. 마감은 되돌릴 수 없으니까요.</p>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:16px">
+        <div class="panel">
+          <h3>이런 사람을 위한 것입니다</h3>
+          <ul class="feat-list">
+            <li><span class="tick done" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>롤·TFT를 <b>주 3회 이상</b> 하고, 이벤트·배틀패스 보상을 끝까지 받고 싶은 사람</span></li>
+            <li><span class="tick done" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>패스 마감 <b>2~3주 전</b>부터 “며칠 안에 몇 판 남았나”를 계산하게 되는 사람</span></li>
+            <li><span class="tick done" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>설문에 답한 롤·TFT 플레이어 <b>7명 중 5명(71%)</b>이 마감일·진행률·보상·미션 조건에서 불편을 겪었다고 답했습니다</span></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>이런 사람은 대상이 아닙니다</h3>
+          <ul class="feat-list">
+            <li><span class="tick done" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>승률·빌드·전적 통계</b>를 보려는 사람 — 그건 이미 OP.GG·Blitz가 잘합니다</span></li>
+            <li><span class="tick done" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>이벤트를 신경 쓰지 않고 게임만 하는 사람 — 설문에서도 <b>“특별히 불편하지 않음”이 4/10</b>이었습니다</span></li>
+            <li><span class="tick done" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>여러 게임의 숙제를 한 번에 관리하려는 사람 — 롤에서 통한 뒤에 넓힙니다</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="demo-note">숫자는 2026-12-08까지 접수된 설문 10건의 실제 집계입니다(롤 4 · TFT 3 · 둘 다 하지 않음 3). 응답이 늘면 이 문장도 바뀝니다.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
   <!-- ================= PROBLEM ================= -->
   <section id="problem" aria-labelledby="problem-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="sec-num"><b>01</b> 지금의 방식</p>
+        <p class="sec-num"><b>02</b> 지금의 방식</p>
         <h2 id="problem-title">확인할 곳이 많고, 놓치면 되돌릴 수 없습니다</h2>
         <p>
           게임 안에서 잘 하고 있어도, 이벤트는 게임 밖에서 놓칩니다.
@@ -907,7 +963,7 @@
   <section id="answer" aria-labelledby="answer-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="sec-num"><b>02</b> 롤퀘스트가 하려는 것</p>
+        <p class="sec-num"><b>03</b> 롤퀘스트가 하려는 것</p>
         <h2 id="answer-title">열지 않아도 아는, 남은 미션과 남은 시간</h2>
         <p>
           새 게임을 하나 더 만들자는 게 아니라, 이미 하고 있는 게임의 이벤트를
@@ -939,11 +995,54 @@
     </div>
   </section>
 
+  <!-- ================= WHY AGAIN ================= -->
+  <section id="why-again" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="sec-num"><b>04</b> 다시 여는 이유</p>
+        <h2 id="why-title">한 번 보고 끝나지 않게, 네 가지로만 좁혔습니다</h2>
+        <p>
+          “계속 열어볼 이유”를 기능 목록이 아니라 <strong>매일 바뀌는 숫자</strong>로 만들었습니다.
+          아래 네 가지는 체험판에서 지금 실제로 동작합니다.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <h3>매일 여는 이유</h3>
+          <ol class="steps">
+            <li><b>일일 리셋까지 남은 시간</b><span>05:00 KST 기준으로 초 단위 카운트다운이 돌아갑니다. “오늘 안 하면 사라진다”가 가장 강한 재방문 신호입니다.</span></li>
+            <li><b>오늘 남은 목표 개수</b><span>일일·주간·이벤트를 나눠 몇 개가 남았는지 한 줄로 보여줍니다. 체크할 때마다 줄어듭니다.</span></li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3>마감이 다가올 때 여는 이유</h3>
+          <ol class="steps">
+            <li><b>오늘 필요한 판수</b><span>내 단계와 남은 일수로 하루 몇 판인지 다시 계산합니다. 판수가 늘면 “목표를 낮추라”고 먼저 말합니다.</span></li>
+            <li><b>연속 체크 일수</b><span>미션을 하나 체크하면 그날부터 연속 일수를 셉니다. 끊기면 최고 기록만 남습니다.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="limit-box">
+        <b>아직 안 되는 것도 적어 둡니다.</b>
+        <ul>
+          <li>계정이 없어서 <b>먼저 알려주는 알림</b>은 아직 없습니다. 지금은 브라우저 북마크·홈 화면 추가로 매일 직접 여는 방식입니다.</li>
+          <li>체크와 연속 일수는 <b>이 브라우저에만</b> 저장됩니다. 기기를 바꾸면 이어지지 않습니다.</li>
+          <li>이벤트 날짜는 자동 갱신이 아니라 <b>직접 확인해 고치는</b> 값입니다. 실제 내 미션은 클라이언트 임무 탭이 기준입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
   <!-- ================= SCANNER ================= -->
   <section id="scanner" aria-labelledby="scanner-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="sec-num"><b>03</b> 스크린샷 인식</p>
+        <p class="sec-num"><b>05</b> 스크린샷 인식</p>
         <h2 id="scanner-title">미션 화면을 캡처해 올리면, 브라우저 안에서 미션 목록으로 바뀝니다</h2>
         <p>
           클라이언트를 켜지 않고도 남은 미션을 확인하려면, 먼저 ‘지금 내 화면에 무엇이 적혀 있는지’를
@@ -998,7 +1097,7 @@
   <section id="survey" aria-labelledby="survey-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="sec-num"><b>04</b> 1분 설문</p>
+        <p class="sec-num"><b>06</b> 1분 설문</p>
         <h2 id="survey-title">이 페이지 안에서, 7문항 설문에 바로 답할 수 있습니다</h2>
         <p>
           다른 창으로 넘어가지 않아도 됩니다. 아래에 설문이 그대로 들어 있어 답을 고르고 보내면 끝납니다.
@@ -1061,7 +1160,7 @@
   <section id="status" aria-labelledby="status-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="sec-num"><b>05</b> 진행 단계</p>
+        <p class="sec-num"><b>07</b> 진행 단계</p>
         <h2 id="status-title">아직 서비스가 아닙니다. 지금은 검증 중입니다</h2>
         <p>
           만들기 전에 수요를 먼저 확인합니다. 설문 응답이 기준에 못 미치면
@@ -1101,7 +1200,7 @@
   <section id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="sec-num"><b>06</b> 자주 묻는 질문</p>
+        <p class="sec-num"><b>08</b> 자주 묻는 질문</p>
         <h2 id="faq-title">먼저 궁금할 것들</h2>
       </div>
 

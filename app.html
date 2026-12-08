@@ -271,6 +271,50 @@
     padding: 18px;
   }
 
+  /* ---------- 오늘 1분 브리핑 ---------- */
+  .brief {
+    background:
+      radial-gradient(760px 220px at 100% 0%, rgba(108, 140, 255, .16), transparent 68%),
+      linear-gradient(180deg, rgba(27, 37, 52, .95), rgba(20, 27, 38, .95));
+    border-color: rgba(108, 140, 255, .28);
+  }
+  .brief .kicker { margin-bottom: 4px; }
+  .brief h2 { margin: 0 0 2px; font-size: 1.12rem; letter-spacing: -.01em; }
+  .brief-date { margin: 0 0 14px; color: var(--muted-2); font-size: .8rem; }
+  .brief-grid {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  @media (min-width: 640px) { .brief-grid { grid-template-columns: repeat(4, 1fr); } }
+  .brief-grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 11px 12px;
+    background: rgba(11, 15, 23, .45);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    min-width: 0;
+  }
+  .brief-grid span { color: var(--muted-2); font-size: .72rem; letter-spacing: .02em; }
+  .brief-grid b { color: #eef2fa; font-size: .98rem; font-weight: 700; }
+  .brief-streak {
+    margin: 0 0 12px;
+    font-size: .84rem;
+    color: var(--mint);
+  }
+  .brief-streak.is-off { color: var(--muted); }
+  .brief-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .brief-actions .hint { margin: 0; font-size: .76rem; color: var(--muted-2); }
+
   .now-line {
     display: flex;
     flex-wrap: wrap;
@@ -825,6 +869,31 @@
     </div>
   </section>
 
+  <!-- ================= TODAY ================= -->
+  <section class="section" id="today" aria-labelledby="today-title">
+    <div class="wrap">
+      <div class="card brief">
+        <p class="kicker">오늘 1분</p>
+        <h2 id="today-title">게임을 켜기 전에, 이 줄만 보세요</h2>
+        <p class="brief-date" id="briefDate">—</p>
+
+        <ul class="brief-grid">
+          <li><span>오늘 남은 목표</span><b id="briefMissions">—</b></li>
+          <li><span>패스 진척 마감</span><b id="briefDday">—</b></li>
+          <li><span>오늘 필요한 판수</span><b id="briefGames">—</b></li>
+          <li><span>일일 리셋까지</span><b id="briefReset">—</b></li>
+        </ul>
+
+        <p class="brief-streak" id="briefStreak">—</p>
+
+        <div class="brief-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="copyBrief">오늘 할 일 복사</button>
+          <span class="hint">매일 게임 전에 열려면 이 페이지를 북마크하거나 홈 화면에 추가하세요. 연속 일수는 이 브라우저에만 저장됩니다.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= DEADLINES ================= -->
   <section class="section" id="deadlines" aria-labelledby="deadlines-title">
     <div class="wrap">
@@ -1131,7 +1200,9 @@
     updatedAt: null,
     storageOk: true,
     initialized: false,
-    daysCustom: false
+    daysCustom: false,
+    paceOut: null,
+    streak: { count: 0, best: 0, lastDay: null }
   };
 
   /* ---------- 시간 계산 (KST 고정) ---------- */
@@ -1226,6 +1297,7 @@
       resetHour: state.resetHour,
       pace: state.pace,
       daysCustom: state.daysCustom,
+      streak: state.streak,
       updatedAt: state.updatedAt.toISOString()
     };
     try {
@@ -1269,6 +1341,14 @@
         state.pace.weekly = p.weekly !== false;
       }
       state.daysCustom = data.daysCustom === true;
+      if (data.streak && typeof data.streak === 'object') {
+        var sc = Math.round(Number(data.streak.count));
+        var sb = Math.round(Number(data.streak.best));
+        state.streak.count = isFinite(sc) && sc > 0 ? Math.min(100000, sc) : 0;
+        state.streak.best = isFinite(sb) && sb > 0 ? Math.min(100000, sb) : 0;
+        state.streak.lastDay = typeof data.streak.lastDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.streak.lastDay)
+          ? data.streak.lastDay : null;
+      }
       if (data.updatedAt) state.updatedAt = new Date(data.updatedAt);
     } catch (e) { /* 손상된 저장값은 무시하고 기본값 사용 */ }
   }
@@ -1286,6 +1366,13 @@
     saveStateText: document.getElementById('saveStateText'),
     boardHint: document.getElementById('boardHint'),
     deadlineGrid: document.getElementById('deadlineGrid'),
+    briefDate: document.getElementById('briefDate'),
+    briefMissions: document.getElementById('briefMissions'),
+    briefDday: document.getElementById('briefDday'),
+    briefGames: document.getElementById('briefGames'),
+    briefReset: document.getElementById('briefReset'),
+    briefStreak: document.getElementById('briefStreak'),
+    copyBrief: document.getElementById('copyBrief'),
     nowText: document.getElementById('nowText'),
     staleNote: document.getElementById('staleNote'),
     resetHour: document.getElementById('resetHour'),
@@ -1438,6 +1525,129 @@
     renderList();
     renderSummary();
     renderCounts();
+    renderBrief();
+  }
+
+  /* ---------- 오늘 1분 브리핑 (재방문 이유) ---------- */
+  var DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function dayKey(date) {
+    var p = kstParts(date || new Date());
+    return p.y + '-' + pad2(p.m + 1) + '-' + pad2(p.d);
+  }
+
+  function briefLines() {
+    var now = new Date();
+    var p = kstParts(now);
+    var remain = state.missions.filter(function (m) { return !m.done; });
+    var byType = { daily: 0, weekly: 0, event: 0 };
+    remain.forEach(function (m) { byType[m.type]++; });
+    var parts = [];
+    if (byType.daily) parts.push('일일 ' + byType.daily);
+    if (byType.weekly) parts.push('주간 ' + byType.weekly);
+    if (byType.event) parts.push('이벤트 ' + byType.event);
+
+    var dday = daysUntil(PROGRESS_END, now);
+    var games = state.paceOut ? state.paceOut.gamesPerDay : null;
+    var resetRemain = formatRemain(nextDailyReset(now).getTime() - now.getTime());
+
+    return {
+      dateText: p.y + '년 ' + (p.m + 1) + '월 ' + p.d + '일 (' + DOW_KO[p.dow] + ') · 한국 시간 기준',
+      missionsText: remain.length
+        ? remain.length + '개 (' + parts.join(' · ') + ')'
+        : '모두 완료',
+      remaining: remain.length,
+      parts: parts,
+      ddayText: dday > 0 ? 'D-' + dday : '마감 지남',
+      dday: dday,
+      gamesText: games === null
+        ? '계산기에서 확인'
+        : (games > 0 ? num(games) + '판' : '0판'),
+      games: games,
+      resetText: resetRemain ? resetRemain + ' 후' : '곧 리셋',
+      resetRemain: resetRemain
+    };
+  }
+
+  function streakText() {
+    var st = state.streak;
+    var today = dayKey();
+    var yesterday = dayKey(new Date(Date.now() - MS_DAY));
+    if (st.lastDay === today) {
+      return { text: '오늘 체크 완료 · ' + st.count + '일 연속' + (st.best > st.count ? ' (최고 ' + st.best + '일)' : ''), off: false };
+    }
+    if (st.count > 0 && st.lastDay === yesterday) {
+      return { text: '지금 ' + st.count + '일 연속 · 오늘 체크하면 ' + (st.count + 1) + '일째입니다', off: false };
+    }
+    if (st.count > 0) {
+      return { text: '연속 기록이 끊겼습니다 (최고 ' + st.best + '일). 오늘 하나 체크하면 1일째부터 다시 셉니다', off: true };
+    }
+    return { text: '미션을 하나 체크하면 오늘부터 연속 일수를 셉니다', off: true };
+  }
+
+  function renderBrief() {
+    if (!el.briefDate) return;
+    var b = briefLines();
+    el.briefDate.textContent = b.dateText;
+    el.briefMissions.textContent = b.missionsText;
+    el.briefDday.textContent = b.ddayText;
+    el.briefGames.textContent = b.gamesText;
+    el.briefReset.textContent = b.resetText;
+    var s = streakText();
+    el.briefStreak.textContent = s.text;
+    el.briefStreak.classList.toggle('is-off', s.off);
+  }
+
+  function tickBrief() {
+    if (!el.briefReset) return;
+    var now = new Date();
+    var r = formatRemain(nextDailyReset(now).getTime() - now.getTime());
+    el.briefReset.textContent = r ? r + ' 후' : '곧 리셋';
+  }
+
+  function markChecked() {
+    var today = dayKey();
+    var st = state.streak;
+    if (st.lastDay === today) return;
+    st.count = (st.lastDay === dayKey(new Date(Date.now() - MS_DAY))) ? (st.count || 0) + 1 : 1;
+    st.lastDay = today;
+    if (st.count > (st.best || 0)) st.best = st.count;
+    save(true);
+    renderBrief();
+  }
+
+  function copyBriefText() {
+    var b = briefLines();
+    var lines = [
+      '[롤퀘스트] ' + b.dateText.replace(' · 한국 시간 기준', ''),
+      '오늘 남은 목표 ' + b.missionsText,
+      '패스 진척 마감 ' + b.ddayText,
+      '오늘 필요한 판수 ' + b.gamesText,
+      '일일 리셋 ' + b.resetText,
+      'https://gka9796-sys.github.io/rollquest/app.html'
+    ];
+    var text = lines.join('\n');
+    var done = function () { toast('오늘 할 일을 복사했습니다'); };
+    var fail = function () { toast('복사가 막혔습니다. 화면의 숫자를 직접 적어 주세요'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fail);
+        return;
+      }
+    } catch (e) { /* 아래 대체 경로 */ }
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand && document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) { done(); return; }
+    } catch (e2) { /* 실패 시 안내 */ }
+    fail();
   }
 
   /* ---------- 마감 카드 ---------- */
@@ -1591,6 +1801,9 @@
     pe.fillDaysHelp.textContent = remainDays > 0
       ? '진척 마감까지 오늘 포함 ' + remainDays + '일'
       : '이 패스의 진척 마감이 지났습니다';
+
+    state.paceOut = { need: need, gamesPerDay: gamesPerDay, days: days, totalGames: totalGames };
+    renderBrief();
   }
 
   function syncPaceInputs() {
@@ -1615,6 +1828,8 @@
 
   /* ---------- 이벤트 ---------- */
   function bind() {
+    if (el.copyBrief) el.copyBrief.addEventListener('click', copyBriefText);
+
     el.list.addEventListener('change', function (e) {
       var input = e.target.closest ? e.target.closest('input.m-check') : null;
       if (!input) return;
@@ -1627,6 +1842,7 @@
       save(true);
       renderSummary();
       renderCounts();
+      if (m.done) markChecked(); else renderBrief();
     });
 
     el.list.addEventListener('click', function (e) {
@@ -1757,7 +1973,7 @@
     tickDeadlines();
     bind();
 
-    setInterval(tickDeadlines, 1000);
+    setInterval(function () { tickDeadlines(); tickBrief(); }, 1000);
 
     if (scanned) {
       renderBoardOnly();
