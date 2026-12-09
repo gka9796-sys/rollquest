@@ -160,3 +160,11 @@
 
 - `assets/og-20261208.png`(1200×630)를 만들어 링크 미리보기 이미지로 연결했습니다(`og:image`, `twitter:card`). 원본 카드 HTML은 `documents/questhub/og_card_20261208.html`(워크스페이스).
 - `robots.txt`·`sitemap.xml` 추가 — 랜딩 1 + 다국어 15개 URL(noindex인 `app.html`·`scanner.html`·`bxp/`는 제외).
+
+### 5) 방문자 집계 — Google Analytics 4 (2026-12-09 추가)
+
+- 무료 GA4 속성으로 방문자 수를 잽니다. 계정 `RollQuest` / 속성 `RollQuest`(시간대 대한민국, 통화 KRW) / 웹 데이터 스트림 `롤퀘스트 웹사이트`(`https://gka9796-sys.github.io/rollquest/`, 스트림 ID `16509396138`).
+- **측정 ID `G-P548PBEVTQ`**. `gtag.js` 스니펫을 배포되는 HTML 19개(`index.html`·`app.html`·`scanner.html`·`bxp/index.html`·`world/` 14개 언어 + `world/index.html`)의 `<head>` 안, `<meta charset>` 바로 뒤에 넣었습니다. 기존 마크업·설문 링크·디자인은 건드리지 않았습니다(추가 152줄, 삭제 0줄).
+- 대시보드: [실시간](https://analytics.google.com/analytics/web/#/a419470582p568438479/realtime/overview) · [보고서 홈](https://analytics.google.com/analytics/web/#/a419470582p568438479/reports/intelligenthome)
+- 검증(2026-12-09): gh-pages·main 모두 커밋 `c495c55` 배포. 20개 URL HTTP 200. 헤드리스 Chromium으로 20개 페이지를 열어 콘솔 오류 0·페이지 오류 0·실패 요청 0·`gtag.js` 200·`dataLayer`에 `js`/`config` 기록을 확인. 실제 방문으로 `google-analytics.com/g/collect`에 `tid=G-P548PBEVTQ`·`en=page_view` 전송을 확인했고, GA4 실시간 보고서에 활성 사용자 1·페이지 제목 3종(랜딩·계산기·영문 페이지)·`page_view` 수신이 표시됐습니다.
+- GA4는 같은 속성에 Google 태그 컨테이너 `GTM-TLBXJX8Z`를 자동 생성했지만 쓰지 않습니다. 사이트에는 `G-P548PBEVTQ` 직접 삽입 방식만 있습니다.
