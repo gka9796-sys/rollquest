@@ -1128,8 +1128,8 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           <a class="btn btn-primary btn-sm"
-             href="https://docs.google.com/forms/d/e/1FAIpQLScjEDAUnvEniLGRBFp_GmzjB18Mxg23zEVcGIcwvQM43e_iXw/viewform"
-             target="_blank" rel="noopener noreferrer">1분 설문 참여</a>
+             href="https://docs.google.com/forms/d/e/1FAIpQLSeT_jK37prePDWz_kis_ILXwX2u6yiqC4rvBX6UDWjXFxKjyg/viewform"
+             target="_blank" rel="noopener noreferrer">1분 설문 참여 (7문항)</a>
           <a class="btn btn-ghost btn-sm" href="index.html">소개 페이지로</a>
         </div>
       </div>
@@ -1146,7 +1146,7 @@
       <span class="sep" aria-hidden="true">·</span>
       <a href="#pace">페이스 계산기</a>
       <span class="sep" aria-hidden="true">·</span>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLScjEDAUnvEniLGRBFp_GmzjB18Mxg23zEVcGIcwvQM43e_iXw/viewform" target="_blank" rel="noopener noreferrer">1분 설문</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeT_jK37prePDWz_kis_ILXwX2u6yiqC4rvBX6UDWjXFxKjyg/viewform" target="_blank" rel="noopener noreferrer">1분 설문</a>
     </div>
 
     <p><strong>롤퀘스트 (QuestHub)</strong> — 롤부터 시작하는 게임 이벤트·배틀패스 미션 통합 트래커 (가설 검증 프로젝트) · 코드잇 스프린트 IT 창업가 과정 7기</p>
@@ -1995,6 +1995,39 @@
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
+  }
+})();
+</script>
+<script id="rq-survey-metrics">
+/* 설문 퍼널 계측(GA4): 설문으로 넘어가는 클릭과 임베드 노출을 이벤트로 남깁니다. */
+(function () {
+  if (typeof window.gtag !== 'function') return;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t.nodeType === 3) t = t.parentNode;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var label = (a.textContent || '').trim().slice(0, 40);
+    var path = location.pathname + location.search;
+    if (href.indexOf('docs.google.com/forms') !== -1) {
+      window.gtag('event', 'survey_open', { cta: label, page_path: path, form_lang: (href.indexOf('1FAIpQLSdVEEuz') !== -1 ? 'en' : 'ko') });
+    } else if (href.indexOf('#survey') !== -1) {
+      window.gtag('event', 'survey_scroll', { cta: label, page_path: path });
+    }
+  }, true);
+  var frame = document.querySelector('iframe[src*="docs.google.com/forms"]');
+  if (frame && 'IntersectionObserver' in window) {
+    var seen = false;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!seen && en.isIntersecting && en.intersectionRatio >= 0.5) {
+          seen = true;
+          window.gtag('event', 'survey_embed_view', { page_path: location.pathname + location.search });
+        }
+      });
+    }, { threshold: [0.5] }).observe(frame);
   }
 })();
 </script>

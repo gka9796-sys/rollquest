@@ -356,5 +356,38 @@
 })();
 </script>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script id="rq-survey-metrics">
+/* 설문 퍼널 계측(GA4): 설문으로 넘어가는 클릭과 임베드 노출을 이벤트로 남깁니다. */
+(function () {
+  if (typeof window.gtag !== 'function') return;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t.nodeType === 3) t = t.parentNode;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var label = (a.textContent || '').trim().slice(0, 40);
+    var path = location.pathname + location.search;
+    if (href.indexOf('docs.google.com/forms') !== -1) {
+      window.gtag('event', 'survey_open', { cta: label, page_path: path, form_lang: (href.indexOf('1FAIpQLSdVEEuz') !== -1 ? 'en' : 'ko') });
+    } else if (href.indexOf('#survey') !== -1) {
+      window.gtag('event', 'survey_scroll', { cta: label, page_path: path });
+    }
+  }, true);
+  var frame = document.querySelector('iframe[src*="docs.google.com/forms"]');
+  if (frame && 'IntersectionObserver' in window) {
+    var seen = false;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!seen && en.isIntersecting && en.intersectionRatio >= 0.5) {
+          seen = true;
+          window.gtag('event', 'survey_embed_view', { page_path: location.pathname + location.search });
+        }
+      });
+    }, { threshold: [0.5] }).observe(frame);
+  }
+})();
+</script>
 </body>
 </html>
