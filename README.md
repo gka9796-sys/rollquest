@@ -168,3 +168,10 @@
 - 대시보드: [실시간](https://analytics.google.com/analytics/web/#/a419470582p568438479/realtime/overview) · [보고서 홈](https://analytics.google.com/analytics/web/#/a419470582p568438479/reports/intelligenthome)
 - 검증(2026-12-09): gh-pages·main 모두 커밋 `c495c55` 배포. 20개 URL HTTP 200. 헤드리스 Chromium으로 20개 페이지를 열어 콘솔 오류 0·페이지 오류 0·실패 요청 0·`gtag.js` 200·`dataLayer`에 `js`/`config` 기록을 확인. 실제 방문으로 `google-analytics.com/g/collect`에 `tid=G-P548PBEVTQ`·`en=page_view` 전송을 확인했고, GA4 실시간 보고서에 활성 사용자 1·페이지 제목 3종(랜딩·계산기·영문 페이지)·`page_view` 수신이 표시됐습니다.
 - GA4는 같은 속성에 Google 태그 컨테이너 `GTM-TLBXJX8Z`를 자동 생성했지만 쓰지 않습니다. 사이트에는 `G-P548PBEVTQ` 직접 삽입 방식만 있습니다.
+
+### 6) 설문 연결·퍼널 계측·검색 노출 정리 (2026-12-12 추가)
+
+- **체험판(`app.html`) 설문 링크 교체**: 두 곳이 집계 대상이 아닌 옛 9문항 폼(`1SLItKFY…`, 응답 0건)을 가리키고 있던 것을 한국어 7문항 폼(`1YXt57FG…`)으로 바꿨습니다. 데모를 써 본 사람의 응답이 10건 집계에 잡히지 않던 결함입니다.
+- **설문 퍼널 GA4 이벤트**: 17개 페이지(`index.html`·`app.html`·`bxp/index.html`·`world/` 14개 언어)에 `survey_open`(설문으로 나가는 클릭)·`survey_scroll`(`#survey` 이동 클릭)·`survey_embed_view`(임베드 50% 노출) 계측을 넣었습니다. 기존에는 `page_view`만 있어 설문 CTA 클릭 여부를 알 수 없었습니다.
+- **계산기(`bxp/`) 색인 허용**: `noindex, nofollow` → `index, follow`, `sitemap.xml`에 `bxp/` 추가(총 17개 URL). 검색으로 "롤 배틀패스 계산기" 유입을 받을 수 있게 하기 위함입니다. `app.html`·`scanner.html`은 체험용 예시 화면이라 `noindex`를 유지합니다.
+- **검증**: gh-pages·main `4f88997`(링크·계측), 이후 커밋(색인 허용·sitemap). 라이브에서 app.html 폼 링크 2건이 7문항 폼인지, 클릭 시 7문항 폼이 새 탭으로 열리는지, GA4 실시간에 `survey_open`이 기록되는지 확인했습니다. Google Search Console 속성(`https://gka9796-sys.github.io/rollquest/`, 애널리틱스 연동 확인)을 만들어 `sitemap.xml`을 제출하고 대표 URL 색인 생성을 요청했습니다.
