@@ -1249,6 +1249,13 @@
     if (diff <= 0) return 0;
     return Math.ceil(diff / MS_DAY);
   }
+  /* 마감까지 남은 '온전한 날'로 내림. 계산기(bxp/daysBetweenKST)와 같은 기준이라
+     같은 마감을 체험판 D-26·계산기 D-25로 다르게 보이던 표기를 맞춘다. */
+  function floorDays(target, now) {
+    var diff = target.getTime() - now.getTime();
+    if (diff <= 0) return 0;
+    return Math.floor(diff / MS_DAY);
+  }
   function formatRemain(ms) {
     if (ms <= 0) return null;
     var s = Math.floor(ms / 1000);
@@ -1555,7 +1562,8 @@
     if (byType.weekly) parts.push('주간 ' + byType.weekly);
     if (byType.event) parts.push('이벤트 ' + byType.event);
 
-    var dday = daysUntil(PROGRESS_END, now);
+    var dday = floorDays(PROGRESS_END, now);
+    var ddayOpen = PROGRESS_END.getTime() > now.getTime();
     var games = state.paceOut ? state.paceOut.gamesPerDay : null;
     var resetRemain = formatRemain(nextDailyReset(now).getTime() - now.getTime());
 
@@ -1566,7 +1574,7 @@
         : '모두 완료',
       remaining: remain.length,
       parts: parts,
-      ddayText: dday > 0 ? 'D-' + dday : '마감 지남',
+      ddayText: ddayOpen ? 'D-' + dday : '마감 지남',
       dday: dday,
       gamesText: games === null
         ? '계산기에서 확인'
@@ -1662,8 +1670,8 @@
   var deadlineDefs = [
     { key: 'daily', label: '일일 목표 리셋', getTime: nextDailyReset, sub: function () { return '매일 ' + pad2(state.resetHour) + ':00 KST'; } },
     { key: 'weekly', label: '주간 목표 리셋', getTime: nextWeeklyReset, sub: function () { return '매주 목요일 ' + pad2(state.resetHour) + ':00 KST'; } },
-    { key: 'progress', label: '패스 진척 마감', getTime: function () { return PROGRESS_END; }, sub: function () { return '이후로 BXP를 더 쌓을 수 없습니다'; } },
-    { key: 'off', label: '패스 비활성화', getTime: function () { return PASS_OFF; }, sub: function () { return '유료 패스 구매 마감(종료 후 24시간)'; } }
+    { key: 'progress', floor: true, label: '패스 진척 마감', getTime: function () { return PROGRESS_END; }, sub: function () { return '이후로 BXP를 더 쌓을 수 없습니다'; } },
+    { key: 'off', floor: true, label: '패스 비활성화', getTime: function () { return PASS_OFF; }, sub: function () { return '유료 패스 구매 마감(종료 후 24시간)'; } }
   ];
   var deadlineRefs = {};
 
@@ -1702,7 +1710,7 @@
       var target = d.getTime(now);
       var diff = target.getTime() - now.getTime();
       var remain = formatRemain(diff);
-      var days = daysUntil(target, now);
+      var days = d.floor ? floorDays(target, now) : daysUntil(target, now);
 
       ref.sub.textContent = d.sub();
       ref.date.textContent = dateFmt.format(target) + ' KST';

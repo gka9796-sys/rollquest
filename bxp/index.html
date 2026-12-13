@@ -188,8 +188,8 @@
     return isFinite(v) ? v : fallback;
   }
   function daysBetweenKST(endDateStr, now){
-    // 마감은 해당 날짜 23:59:59 KST로 계산
-    var end = new Date(endDateStr + "T23:59:59+09:00").getTime();
+    // 마감은 해당 날짜 16:59:59 KST(롤 패스 진척 마감 시각, app.html PROGRESS_END와 동일)로 계산
+    var end = new Date(endDateStr + "T16:59:59+09:00").getTime();
     var diff = end - now;
     // 보수적으로 내림: 남은 "온전한 날" 기준으로 계산해 필요 판 수를 과소평가하지 않음
     return Math.floor(diff / 86400000);
