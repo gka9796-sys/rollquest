@@ -89,6 +89,8 @@
   .fb-msg{font-size:13px;font-weight:600;color:var(--fg);background:var(--card2);border-radius:10px;
           padding:10px 12px;margin:12px 0 0}
   .fb-msg[hidden]{display:none}
+  .fb-jump{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none}
+  .fb-jump:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -155,6 +157,7 @@
       </div>
       <input id="shareUrl" type="text" readonly aria-label="공유 링크">
       <p class="hint" style="margin:6px 0 0">링크에 계산 값이 담겨 있어, 친구에게 보내면 같은 조건으로 열립니다.</p>
+      <a class="fb-jump" href="#feedback">이 결과, 쓸 만했나요? 10초 피드백 남기기 ↓</a>
     </div>
   </div>
 
