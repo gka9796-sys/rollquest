@@ -315,6 +315,26 @@
     color: var(--mint);
   }
   .brief-streak.is-off { color: var(--muted); }
+  .trial {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    font-size: .8rem;
+    color: var(--muted);
+  }
+  .trial[hidden] { display: none; }
+  .trial p { margin: 0 0 8px; }
+  .trial b { color: #eef2fa; }
+  .brief-set { font-size: .74rem; color: #a9baff; }
+  .brief-set[hidden] { display: none; }
+  /* 폰에서는 소개보다 '오늘 1분' 카드가 먼저 보이게 합니다(첫 화면에서 스크롤 없이 확인). */
+  @media (max-width: 560px) {
+    main { display: flex; flex-direction: column; }
+    main > #today { order: -1; padding-top: 20px; }
+    #today .brief-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .trial-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .brief-actions {
     display: flex;
     flex-wrap: wrap;
@@ -888,11 +908,19 @@
         <ul class="brief-grid">
           <li><span>오늘 남은 목표</span><b id="briefMissions">—</b></li>
           <li><span>패스 진척 마감</span><b id="briefDday">—</b></li>
-          <li><span>오늘 필요한 판수</span><b id="briefGames">—</b></li>
+          <li><span>오늘 필요한 판수</span><b id="briefGames">—</b><a class="brief-set" id="briefSet" href="#pace" hidden>1단계 기준 예시 · 내 단계 넣기</a></li>
           <li><span>일일 리셋까지</span><b id="briefReset">—</b></li>
         </ul>
 
         <p class="brief-streak" id="briefStreak">—</p>
+
+        <div class="trial" id="trialBox" hidden>
+          <p><b id="trialTitle">—</b><br><span id="trialText">—</span></p>
+          <div class="trial-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="trialCopy">테스트 기록 복사</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="trialStop">참여 그만하기</button>
+          </div>
+        </div>
 
         <div class="brief-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="copyBrief">오늘 할 일 복사</button>
@@ -1608,6 +1636,8 @@
     el.briefMissions.textContent = b.missionsText;
     el.briefDday.textContent = b.ddayText;
     el.briefGames.textContent = b.gamesText;
+    var setLink = document.getElementById('briefSet');
+    if (setLink) setLink.hidden = !(state.pace.levelCur === 1 && !state.pace.bxpInLvl);
     el.briefReset.textContent = b.resetText;
     var s = streakText();
     el.briefStreak.textContent = s.text;
@@ -2004,6 +2034,85 @@
   } else {
     init();
   }
+})();
+</script>
+<script id="rq-trial">
+/* 7일 사용 테스트: app.html?tester=T01 처럼 참가 링크로 들어온 사람만 켜집니다.
+   - 첫날부터 7일 동안 '화면을 연 날짜(KST)'를 이 브라우저에 하루 한 번만 적습니다.
+   - GA4에는 하루 한 번 trial_open_T01 이벤트를 보냅니다(이벤트 수 = 연 날 수, 첫날 포함).
+   - 이름·계정·미션 내용은 보내지 않습니다. 판정 기준은 참가자 행동을 유도하지 않도록 화면에 쓰지 않습니다. */
+(function () {
+  var KEY = 'rollquest.trial.v1', DAY = 86400000, LEN = 7;
+  var box = document.getElementById('trialBox');
+  if (!box) return;
+  function $(id) { return document.getElementById(id); }
+  function today() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function num(k) { return Date.parse(k + 'T00:00:00Z') / DAY; }
+  function plus(k, n) { return new Date((num(k) + n) * DAY).toISOString().slice(0, 10); }
+  function okCode(c) { return typeof c === 'string' && /^(T(0[1-9]|1[0-9]|20)|QA)$/.test(c); }
+  function okDay(d) { return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)); }
+  function read() {
+    try {
+      var o = JSON.parse(window.localStorage.getItem(KEY));
+      if (!o || !okCode(o.code) || !okDay(o.start) || !Array.isArray(o.days)) return null;
+      return { code: o.code, start: o.start, off: o.off === true,
+        days: o.days.filter(function (d, i, a) { return okDay(d) && a.indexOf(d) === i; }) };
+    } catch (e) { return null; }
+  }
+  function write(o) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (e) { return false; }
+  }
+  var code = (new URLSearchParams(location.search).get('tester') || '').toUpperCase();
+  var blocked = false;
+
+  function touch() {
+    var t = read(), d = today();
+    /* 이미 참여 중이면 처음 번호를 유지합니다. 점검용 QA 기록만 새 번호로 바꿀 수 있습니다. */
+    if (okCode(code) && (!t || (t.code === 'QA' && code !== 'QA'))) t = { code: code, start: d, off: false, days: [] };
+    if (!t) return;
+    var n = num(d) - num(t.start) + 1;
+    if (!t.off && n >= 1 && n <= LEN && t.days.indexOf(d) === -1) {
+      t.days.push(d);
+      if (write(t)) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'trial_open_' + t.code, { trial_day: n, open_days: t.days.length });
+        }
+      } else { blocked = true; }
+    }
+    render(t, n);
+  }
+  function render(t, n) {
+    box.hidden = t.off;
+    if (t.off) return;
+    $('trialTitle').textContent = '7일 사용 테스트 참여 중 · ' + t.code;
+    $('trialText').textContent = blocked
+      ? '이 브라우저는 저장이 막혀 있어 기록되지 않습니다. 시크릿 모드를 끄고 같은 링크로 다시 열어 주세요.'
+      : (n > LEN
+        ? '7일이 끝났습니다. ‘테스트 기록 복사’를 눌러 링크를 받은 대화방에 붙여넣어 주세요. 감사합니다.'
+        : '기간 ' + t.start + ' ~ ' + plus(t.start, LEN - 1) + '. 평소처럼 쓰시면 됩니다. 참가 번호와 화면을 연 날만 방문 통계(구글 애널리틱스)로 보내고, 이름·게임 계정·미션 내용은 보내지 않습니다. 같은 브라우저로 열어 주세요.');
+    $('trialCopy').hidden = blocked;
+  }
+  $('trialCopy').addEventListener('click', function () {
+    var t = read();
+    if (!t) return;
+    var text = '[롤퀘스트 7일 테스트] ' + t.code + '\n시작 ' + t.start + '\n연 날 ' + t.days.length + '일: ' + t.days.join(', ');
+    var b = this, label = '테스트 기록 복사';
+    function say(m) { b.textContent = m; setTimeout(function () { b.textContent = label; }, 2400); }
+    function manual() { window.prompt('아래 내용을 복사해 주세요', text); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say('복사했습니다'); }, manual);
+    } else { manual(); }
+  });
+  $('trialStop').addEventListener('click', function () {
+    var t = read();
+    if (!t) { box.hidden = true; return; }
+    t.off = true; t.days = [];
+    write(t);
+    box.hidden = true;
+  });
+  /* 탭을 켜 둔 채 날짜가 바뀐 뒤 돌아온 경우도 그날 연 것으로 셉니다. */
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) touch(); });
+  touch();
 })();
 </script>
 <script id="rq-survey-metrics">
