@@ -211,16 +211,23 @@
     var v = parseFloat(el.value);
     return isFinite(v) ? v : fallback;
   }
-  function daysBetweenKST(endDateStr, now){
+  function endTimeKST(endDateStr){
     // 마감은 해당 날짜 16:59:59 KST(롤 패스 진척 마감 시각, app.html PROGRESS_END와 동일)로 계산
-    var end = new Date(endDateStr + "T16:59:59+09:00").getTime();
-    var diff = end - now;
+    return new Date(endDateStr + "T16:59:59+09:00").getTime();
+  }
+  function daysBetweenKST(endDateStr, now){
+    var diff = endTimeKST(endDateStr) - now;
     // 보수적으로 내림: 남은 "온전한 날" 기준으로 계산해 필요 판 수를 과소평가하지 않음
     return Math.floor(diff / 86400000);
   }
   function dayLabel(offsetDays, now){
-    var d = new Date(now + offsetDays * 86400000);
-    return (d.getMonth()+1) + "월 " + d.getDate() + "일";
+    // 접속한 기기의 시간대와 관계없이 한국 날짜로 표시
+    var d = new Date(now + offsetDays * 86400000 + 9 * 3600000);
+    return (d.getUTCMonth()+1) + "월 " + d.getUTCDate() + "일";
+  }
+  function remainText(ms){
+    var m = Math.floor(ms / 60000), h = Math.floor(m / 60);
+    return h > 0 ? h + "시간 " + (m % 60) + "분" : (m > 0 ? m + "분" : "1분 미만");
   }
   function fmt(n){
     return Math.round(n).toLocaleString("ko-KR");
@@ -231,13 +238,21 @@
     now = now || Date.now();
     var levels = Math.max(0, (s.goal || 0) - (s.cur || 0));
     var needBxp = Math.max(0, levels * (s.perLevel || 0) - (s.haveBxp || 0));
-    var daysLeft = daysBetweenKST(s.endDate || PASS_END_FALLBACK, now);
+    var endDate = s.endDate || PASS_END_FALLBACK;
+    var daysLeft = daysBetweenKST(endDate, now);
+    var msLeft = endTimeKST(endDate) - now;
+    // 남은 시간이 24시간 미만이면 daysLeft는 0이지만 아직 마감 전이다
+    var lastDay = msLeft > 0 && daysLeft === 0;
     var needBxpPerDay = daysLeft > 0 ? needBxp / daysLeft : needBxp;
     var needPerDay = (s.perGame > 0) ? Math.ceil(needBxpPerDay / s.perGame) : Infinity;
     var finishDays = (s.perGame > 0 && s.perDay > 0) ? Math.ceil(needBxp / (s.perGame * s.perDay)) : Infinity;
     return {
       needBxp: needBxp, daysLeft: daysLeft, needBxpPerDay: needBxpPerDay,
-      needPerDay: needPerDay, finishDays: finishDays, finishDateLabel: dayLabel(finishDays, now)
+      needPerDay: needPerDay, finishDays: finishDays,
+      finishDateLabel: lastDay && finishDays <= 1 ? "마감 전" : dayLabel(finishDays, now),
+      msLeft: msLeft, lastDay: lastDay,
+      // 마지막 날에는 오늘 하루치 판 수로 끝낼 수 있는지 본다
+      inTime: finishDays <= (lastDay ? 1 : Math.max(0, daysLeft))
     };
   }
 
@@ -248,10 +263,11 @@
       perDay: num(els.perDay, 5), endDate: els.endDate.value || PASS_END_FALLBACK
     };
     var r = calcPass(s);
-    $("dday").textContent = r.daysLeft > 0 ? ("D-" + r.daysLeft) : "마감";
-    $("ddaysub").textContent = r.daysLeft > 0 ? "마감까지 남은 날" : "마감일이 지났거나 오늘입니다";
+    $("dday").textContent = r.daysLeft > 0 ? ("D-" + r.daysLeft) : (r.lastDay ? "D-0" : "마감");
+    $("ddaysub").textContent = r.daysLeft > 0 ? "마감까지 남은 날"
+      : (r.lastDay ? "마감까지 " + remainText(r.msLeft) + " 남음" : "마감이 지났습니다");
     $("needBxp").textContent = fmt(r.needBxp) + " BXP";
-    $("daysLeft").textContent = (r.daysLeft > 0 ? r.daysLeft : 0) + "일";
+    $("daysLeft").textContent = r.lastDay ? remainText(r.msLeft) : (r.daysLeft > 0 ? r.daysLeft : 0) + "일";
     $("needBxpPerDay").textContent = fmt(r.needBxpPerDay) + " BXP";
 
     var vEl = $("verdict");
@@ -259,16 +275,16 @@
       $("needPerDay").textContent = "0";
       $("eta").textContent = "이미 목표 단계";
       vEl.className = "verdict v-good"; vEl.textContent = "완료";
-    } else if (r.finishDays <= (r.daysLeft > 0 ? r.daysLeft : 0)) {
+    } else if (r.inTime) {
       $("needPerDay").textContent = String(Math.max(1, r.needPerDay));
       $("eta").textContent = r.finishDateLabel + " (" + r.finishDays + "일 소요)";
       vEl.className = "verdict v-good";
-      vEl.textContent = "이 페이스면 마감 전에 끝납니다";
+      vEl.textContent = r.lastDay ? "입력한 판 수를 마감 전에 다 하면 끝납니다" : "이 페이스면 마감 전에 끝납니다";
     } else {
       $("needPerDay").textContent = isFinite(r.needPerDay) ? String(r.needPerDay) : "-";
       $("eta").textContent = isFinite(r.finishDays) ? (r.finishDateLabel + " (" + r.finishDays + "일 소요)") : "-";
       vEl.className = "verdict v-bad";
-      vEl.textContent = r.daysLeft > 0 ? "지금 페이스로는 마감을 넘깁니다" : "마감이 지났습니다";
+      vEl.textContent = r.msLeft > 0 ? "지금 페이스로는 마감을 넘깁니다" : "마감이 지났습니다";
     }
     save(s);
   }
@@ -352,9 +368,9 @@
     };
     var r = calcPass(s);
     if (r.needBxp === 0) return "배틀패스 목표 단계를 이미 달성했습니다.";
-    return "배틀패스 " + s.cur + "단계 → " + s.goal + "단계, 남은 " + Math.max(0, r.daysLeft) +
-      "일 동안 하루 " + (isFinite(r.needPerDay) ? r.needPerDay : "-") + "판(필요 BXP " + fmt(r.needBxp) +
-      ") = " + ((r.finishDays <= Math.max(0, r.daysLeft)) ? "마감 전 달성 가능" : "마감 초과") +
+    return "배틀패스 " + s.cur + "단계 → " + s.goal + "단계, 남은 " + (r.lastDay ? remainText(r.msLeft) : Math.max(0, r.daysLeft) + "일") +
+      " 동안 " + (r.lastDay ? "" : "하루 ") + (isFinite(r.needPerDay) ? r.needPerDay : "-") + "판(필요 BXP " + fmt(r.needBxp) +
+      ") = " + (r.inTime ? "마감 전 달성 가능" : (r.msLeft > 0 ? "마감 초과" : "마감 지남")) +
       " · 계산: " + (location.origin + location.pathname);
   }
 
