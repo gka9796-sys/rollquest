@@ -174,11 +174,19 @@
 
     /* 같은 제목 중복 제거 */
     var seen = Object.create(null);
-    return out.filter(function (m) {
+    var deduped = out.filter(function (m) {
       var k = m.type+'|'+m.title.replace(/\s/g, '')+'|'+(m.deadline||'')+'|'+(m.progress?m.progress.total:'');
       if (seen[k]) {var old=seen[k];if(m.progress&&old.progress&&m.progress.done>old.progress.done){old.progress=m.progress;old.done=m.done;}if(!old.bxp)old.bxp=m.bxp;return false;}
       seen[k] = m;
       return true;
+    });
+
+    /* OCR 잡음 제거: 진행도·보상·마감 표시가 없고, 한글·숫자 없이 한 단어뿐인 짧은 라틴 문자열(예: "oT", "ola")은 버린다 */
+    return deduped.filter(function (m) {
+      if (m.progress || m.bxp || m.deadline) return true;
+      if (/[가-힣]/.test(m.title) || /\d/.test(m.title)) return true;
+      var t = m.title.trim();
+      return /\s/.test(t) || t.length > 4;
     });
   }
 
