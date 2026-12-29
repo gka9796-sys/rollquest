@@ -1,0 +1,24 @@
+/* Opt-in analytics: no OCR content, alias, mission title, or account ID leaves the browser. */
+(function(root){
+'use strict';
+const ID='G-P548PBEVTQ', CONSENT='rollquest.analytics.consent.v1', LAST='rollquest.analytics.visit.v1';
+const schema={page_view:{},rq_visit:{},rq_return_visit:{},rq_screen:{screen:['today','missions','records','deadline','ocr']},rq_ocr_open:{},rq_ocr_result:{source:['image','sample','text'],result:['found','empty','error'],count:'number'},rq_ocr_imported:{game:['LoL','TFT'],added:'number',updated:'number',skipped:'number'},rq_mission_saved:{game:['LoL','TFT']},rq_mission_progress:{game:['LoL','TFT']},rq_mission_completed:{game:['LoL','TFT']},rq_pass_saved:{game:['LoL','TFT']},rq_account_added:{}};
+function sanitize(name,p={}){if(!Object.hasOwn(schema,name))return null;const out={};for(const [key,rule] of Object.entries(schema[name])){const v=p[key];if(rule==='number'&&Number.isInteger(v)&&v>=0&&v<=1000)out[key]=v;else if(Array.isArray(rule)&&rule.includes(v))out[key]=v;}return out;}
+if(typeof module!=='undefined'&&module.exports){module.exports={sanitize,schema};return;}
+const storage={get(k){try{return root.localStorage.getItem(k)}catch{return null}},set(k,v){try{root.localStorage.setItem(k,v);return true}catch{return false}},del(k){try{root.localStorage.removeItem(k)}catch{}}};
+let qa=false;try{if(new URLSearchParams(location.search).get('rqqa')==='1')sessionStorage.setItem('rq-qa','1');qa=sessionStorage.getItem('rq-qa')==='1';}catch{}
+let decision=storage.get(CONSENT), initiated=false, tagStatus='대기', pageSent=false, count=0;
+const currentPath=location.origin+location.pathname, disabled='ga-disable-'+ID;
+root[disabled]=decision!=='yes';
+function updateStatus(){const panel=document.getElementById('analyticsConsent'),status=document.getElementById('rqAnalyticsStatus');if(panel)panel.hidden=decision==='yes'||decision==='no';if(status)status.textContent=decision==='yes'?'방문 통계 허용 · 태그 '+tagStatus+' · 현재 페이지 이벤트 '+count+'개 (수신 확인 아님)':decision==='no'?'방문 통계 꺼짐':'방문 통계 동의 전';}
+function track(name,p={}){const safe=sanitize(name,p);if(decision!=='yes'||storage.get(CONSENT)!=='yes'||!initiated||safe===null)return false;const event=qa?(name==='page_view'?'rq_qa_page_view':name.replace(/^rq_/,'rq_qa_')):name;root.gtag('event',event,{...safe,page_location:currentPath,page_referrer:'',page_title:'RollQuest',...(qa?{debug_mode:true}:{})});count++;updateStatus();return true;}
+function visit(){if(pageSent)return;pageSent=true;track('page_view');if(location.pathname.endsWith('/ocr.html'))track('rq_ocr_open');const key=LAST+(qa?'.qa':''),date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),last=storage.get(key);if(last!==date){track('rq_visit');if(last)track('rq_return_visit');storage.set(key,date);}}
+function start(){root[disabled]=false;if(!initiated){initiated=true;root.dataLayer=root.dataLayer||[];root.gtag=root.gtag||function(){root.dataLayer.push(arguments);};root.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});root.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});root.gtag('js',new Date());root.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:currentPath,page_referrer:'',page_title:'RollQuest',...(qa?{debug_mode:true}:{})});const el=document.createElement('script');el.async=true;el.src='https://www.googletagmanager.com/gtag/js?id='+ID;el.onload=()=>{tagStatus='로드 완료';updateStatus();};el.onerror=()=>{tagStatus='로드 실패';updateStatus();};tagStatus='로딩 중';document.head.appendChild(el);}else root.gtag('consent','update',{analytics_storage:'granted'});visit();updateStatus();}
+function choose(value){decision=value;storage.set(CONSENT,value);if(value==='yes')start();else{root[disabled]=true;if(initiated)root.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});storage.del(LAST);storage.del(LAST+'.qa');pageSent=false;}updateStatus();}
+root.RollQuestAnalytics={track};
+document.getElementById('analyticsAllow')?.addEventListener('click',()=>choose('yes'));
+document.getElementById('analyticsDeny')?.addEventListener('click',()=>choose('no'));
+document.getElementById('analyticsPrefs')?.addEventListener('click',()=>{const panel=document.getElementById('analyticsConsent');panel.hidden=!panel.hidden;});
+root.addEventListener?.('storage',e=>{if(e.key===CONSENT&&e.newValue!=='yes'){decision=e.newValue;root[disabled]=true;if(initiated)root.gtag('consent','update',{analytics_storage:'denied'});pageSent=false;updateStatus();}});
+if(decision==='yes')start();else updateStatus();
+})(globalThis);

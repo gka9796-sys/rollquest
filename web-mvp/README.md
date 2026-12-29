@@ -35,3 +35,12 @@ Personal API key는 개인/소수 비공개 테스트용이며 일반 공개 베
 - 별도 AI 독립 코드 검수 후 표시 오류, ID 중복 검증, 모달 Enter 동작 수정.
 - Browser E2E는 실행 환경에 Chromium 실행 본체가 없어 미완료(local_instance_required). browser-test.py는 추후 해당 환경에서 실행하기 위한 테스트입니다. 현재 실제 화면·모바일 레이아웃 검증 및 사용자 PC에서의 file:// 저장 검증을 완료했다고 주장하지 않습니다.
 - Riot 권한 신청·수익화: 미실행. 기존 GitHub 파일은 변경하지 않고 웹 MVP 폴더만 추가합니다. 실제 접속 검증은 배포 후 별도 기록합니다.
+
+## OCR 및 방문 통계 (v2)
+- 미션 보드 좋은 첫 경로: 현재 계정/게임 선택 → 스크린샷 OCR → 이미지 선택(또는 예제) → 인식 → 미션 값 확인 → 가져오기 확인.
+- OCR 모델은 기존 저장소의 로컬 Tesseract 한국어/영어 모델을 재사용합니다. 업로드 이미지·인식 원문·미션 기록은 서버로 전송하지 않습니다. 미션별 마감 추정값·목표는 반드시 직접 검토하십시오.
+- 동일 유형, 제목(공백 무시), 마감일, 목표량이면 중복으로 간주합니다. 진행량은 더 높은 값만 반영하며 기존 보상/조건은 보존합니다.
+- 방문 통계는 **동의 후에만** 기존 GA4 속성으로 전송합니다. 광고 동의는 항상 거절이며, 계정 ID, 별칭, 미션 제목, OCR 원문, 이미지는 전송하지 않습니다.
+- 지표: page_view, rq_visit(기기별 KST 일 최초), rq_return_visit(이전에 동의 방문한 브라우저의 다른 날짜), rq_screen, rq_ocr_open, rq_ocr_result, rq_ocr_imported, rq_mission_saved, rq_mission_progress, rq_mission_completed, rq_pass_saved. 브라우저 로컬 기준이라 사람 수/실제 재방문 수와 일치하지 않을 수 있습니다.
+- QA는 URL의 rq qa 모드 `?rqqa=1`에서 세션 동안 rq_qa_ 접두사와 debug_mode로 분리됩니다. GA4 DebugView에서 실제 수신 여부를 확인하세요. 개발자 트래픽 필터 상태에 따라 QA 방문 자체가 일반 방문 보고서에 집계될 수 있습니다.
+- 검증: `node --test test.js qa/ocr-analytics.test.js`.
