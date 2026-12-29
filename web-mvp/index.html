@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow"><meta name="theme-color" content="#F3F2EA"><title>RollQuest — 오늘 1분</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<main class="app">
+<header><div class="brand"><span class="logo">Q</span> ROLLQUEST</div><button id="accountButton" class="account" type="button">내 계정 ▾</button></header>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="screen"></section>
+<nav aria-label="메인 메뉴" id="nav"></nav>
+<footer>롤퀘스트 · 수동 기록용 체험판 <span>Riot Games의 공식 서비스가 아닙니다.</span><p>RollQuest is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p></footer>
+</main>
+<dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-title"><h2 id="modalTitle"></h2><button class="quiet" type="button" id="modalClose" aria-label="닫기">✕</button></div><div id="modalBody"></div><p id="modalError" role="alert" class="notice" hidden></p><div class="modal-actions"><button class="primary" value="save" id="modalSave">저장</button><button class="quiet" value="cancel" formnovalidate>취소</button></div></form></dialog>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</body></html>

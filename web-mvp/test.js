@@ -1,0 +1,6 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {pace,daysUntil,isoDay,clean,fresh}=require('./app.js');
+test('KST dates and invalid calendar dates',()=>{assert.equal(daysUntil('2026-12-31','2026-12-29'),2);assert.equal(daysUntil('2026-12-28','2026-12-29'),-1);assert.equal(isoDay('2026-02-30'),false);assert.equal(isoDay('2024-02-29'),true);});
+test('pace includes today and deadline',()=>{assert.deepEqual(pace({current:120,target:1000,avg:100,deadline:'2026-12-31'},'2026-12-29'),{days:2,remaining:880,progress:12,total:9,daily:3});});
+test('unknown average and expiry',()=>{assert.equal(pace({current:0,target:100,avg:0,deadline:'2026-12-31'},'2026-12-29').daily,null);assert.equal(pace({current:0,target:100,avg:10,deadline:'2026-12-28'},'2026-12-29').daily,null);assert.equal(pace({current:100,target:100,avg:0,deadline:'2026-12-28'},'2026-12-29').daily,0);});
+test('backup schema and account isolation',()=>{let s=fresh();assert.deepEqual(clean(s),s);s.accounts[0].games.LoL.missions.push({id:'m',title:'미션',kind:'daily',deadline:'2026-12-31',target:2,current:1,reward:'XP',condition:''});assert.equal(clean(s).accounts[0].games.TFT.missions.length,0);s.accounts[0].games.LoL.missions[0].current=3;assert.throws(()=>clean(s));});
