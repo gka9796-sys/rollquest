@@ -7,6 +7,7 @@
 | `index.html` | 소개·가설 검증 랜딩페이지 (HTML + CSS 인라인, 스크립트 없음). **1분 설문(Google Forms)이 페이지 안에 임베드**되어 있습니다. |
 | `app.html` | **MVP 체험판** — 미션 체크 보드 + 마감 카운트다운 + ‘하루 몇 판’ 계산기 (HTML + CSS + JS 한 파일, localStorage 사용) |
 | `scanner.html` | **스크린샷 미션 인식 시제품** — 미션 화면 캡처를 올리면 브라우저 안에서 OCR 후 규칙으로 미션 목록을 만들고 `app.html`로 넘깁니다 |
+| `web-mvp/` | **웹 MVP (2026-12-29)** — Figma Mission4 디자인 기반 정적 웹앱(오늘 1분·미션·기록·마감·스크린샷 OCR·동의 기반 방문 통계). 배포: <https://gka9796-sys.github.io/rollquest/web-mvp/> (noindex) |
 | `assets/vendor/` | OCR 엔진(Tesseract.js)과 언어 데이터(tessdata_fast kor·eng). 외부 CDN 없이 이 폴더에서만 불러옵니다 |
 | `assets/sample-mission.png` | 예시 이미지 (이 프로젝트에서 직접 만든 가짜 임무 화면) |
 | `README.md` | 이 문서 |

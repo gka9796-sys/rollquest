@@ -4,3 +4,11 @@
 /* OCR and privacy controls */
 a.outline{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;border:1px solid var(--line,#c8d6cc);border-radius:12px;padding:10px 14px;font-weight:700;background:#fff}
 .ocr-drop{display:block;border:2px dashed #82bbaa;border-radius:14px;padding:20px;text-align:center;background:#effaf5;cursor:pointer;margin:12px 0}.ocr-drop small{display:block;color:#566b60;margin:8px 0}.ocr-drop input{display:block;max-width:100%;margin:12px auto 0}.ocr-row{border:1px solid #d7e2dc;border-radius:14px;padding:12px;margin:12px 0}.ocr-row .form-grid{margin-top:10px}.ocr-row .field:first-child{grid-column:1/-1}.check{display:inline-flex;align-items:center;gap:7px;font-size:13px}.check input{width:auto;min-width:16px;min-height:16px}#ocrPreview{max-width:100%;max-height:300px;object-fit:contain;margin:12px auto;display:block;border-radius:10px}#ocrPreview[hidden],#analyticsConsent[hidden],#ocrError[hidden]{display:none!important}#ocrText{width:100%;border:1px solid #a9bfb3;border-radius:10px;padding:10px;resize:vertical;font:inherit}.ocr-link{margin-bottom:12px;display:flex!important}.toolbar{flex-wrap:wrap}#analyticsConsent{margin:10px 0;text-align:left;background:#fff;color:#364a40}#analyticsConsent p{font-size:12px;line-height:1.55}#rqAnalyticsStatus{margin:5px 0}
+
+/* 오늘 요약 · 첫 방문 안내 (2026-12-29 검토 반영) */
+.today-stats{margin:0}
+.welcome{display:flex;gap:14px;align-items:center;background:linear-gradient(138.5deg,#e7f2eb 9%,#d1eee0 82%)}
+.welcome img{width:72px;height:auto;flex:none}
+.welcome h2{margin:0 0 6px}
+.welcome .controls{margin-top:8px}
+@media(max-width:700px){.welcome{padding:14px;gap:10px}.welcome img{width:58px}}
