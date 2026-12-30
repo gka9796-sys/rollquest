@@ -11,7 +11,7 @@
   gtag('config', 'G-P548PBEVTQ');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>스크린샷 미션 인식 · 롤퀘스트 (QuestHub)</title>
+<title>스크린샷 미션 인식 · 롤퀘스트(RollQuest)</title>
 <meta name="description" content="롤 미션 화면 스크린샷을 올리면 브라우저 안에서 글자를 읽어 미션 목록으로 바꿔 주는 무료 시제품. 이미지는 서버로 전송되지 않고, 오픈소스 OCR 엔진이 기기 안에서만 실행됩니다.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0f17">
@@ -198,6 +198,8 @@
   .cta-close { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
 
   footer.site-footer { border-top: 1px solid var(--line-soft); padding: 26px 0 40px; font-size: .78rem; color: var(--muted-2); }
+  .hub-links { margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 2; text-wrap: balance; }
+  .hub-links a { color: inherit; white-space: nowrap; text-underline-offset: 3px; }
   footer.site-footer p { margin: 0 0 8px; }
   .legal { border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 12px 14px; background: rgba(255, 255, 255, .015); line-height: 1.6; margin-top: 14px; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -380,14 +382,19 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><strong>롤퀘스트 (QuestHub)</strong> — 스크린샷 미션 인식 시제품 · 코드잇 스프린트 IT 창업가 과정 7기</p>
+    <p><strong>롤퀘스트(RollQuest)</strong> — 스크린샷 미션 인식 시제품 · 코드잇 스프린트 IT 창업가 과정 7기</p>
     <p>OCR 엔진: Tesseract.js (Apache-2.0) · 언어 데이터: tessdata_fast (Apache-2.0). 두 파일 모두 이 사이트에 포함되어 있으며 외부 서비스로 전송하지 않습니다.</p>
     <p class="legal" lang="en">
-      롤퀘스트 (QuestHub) is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games
+      롤퀘스트(RollQuest) is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games
       or anyone officially involved in producing or managing Riot Games properties. Riot Games and all
       associated properties are trademarks or registered trademarks of Riot Games, Inc.
     </p>
-    <p class="legal">롤퀘스트 (QuestHub)는 Riot Games가 보증하지 않으며, Riot Games 또는 리그 오브 레전드의 제작·관리와 공식적으로 관련된 사람들의 견해나 의견을 반영하지 않습니다. 리그 오브 레전드, 전략적 팀 전투, 발로란트는 Riot Games, Inc.의 상표입니다.</p>
+    <p class="legal">롤퀘스트(RollQuest)는 Riot Games가 보증하지 않으며, Riot Games 또는 리그 오브 레전드의 제작·관리와 공식적으로 관련된 사람들의 견해나 의견을 반영하지 않습니다. 리그 오브 레전드, 전략적 팀 전투, 발로란트는 Riot Games, Inc.의 상표입니다.</p>
+    <nav class="hub-links" aria-label="롤퀘스트 허브">
+      <a href="index.html">홈</a> · <a href="web-mvp/">미션 보드</a> · <a href="bxp/">마감 계산기</a> ·
+      <a href="scanner.html">스크린샷 인식</a> · <a href="app.html">체험판</a> · <a href="rollquest-app/">미니앱</a> ·
+      <a href="world/">14개 언어</a> · <a href="legal/">법적 고지</a> · <a href="https://github.com/gka9796-sys/rollquest">GitHub</a>
+    </nav>
   </div>
 </footer>
 

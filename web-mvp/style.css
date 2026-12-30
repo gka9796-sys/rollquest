@@ -12,3 +12,15 @@ a.outline{display:inline-flex;align-items:center;justify-content:center;text-dec
 .welcome h2{margin:0 0 6px}
 .welcome .controls{margin-top:8px}
 @media(max-width:700px){.welcome{padding:14px;gap:10px}.welcome img{width:58px}}
+
+/* 파일 선택 입력의 기본 너비가 모바일 인식 화면을 밀어내지 않도록 한다. */
+.column > .panel { min-width: 0; }
+
+/* 롤퀘스트 홈과 공통 허브 */
+.brand-group { display: flex; align-items: center; gap: 18px; }
+.home-link { color: var(--primary); font-size: 13px; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .brand-group { flex-direction: column; align-items: flex-start; gap: 5px; }
+}
+.hub-links { margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 2; text-wrap: balance; }
+.hub-links a { color: inherit; white-space: nowrap; text-underline-offset: 3px; }

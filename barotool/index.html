@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>바로툴 허브 (BaroTool Hub) — 무료 생활·노무·세무 계산기 15개</title>
+  <meta name="description" content="외부 요청·추적·광고 없이 브라우저 로컬에서만 실행되는 생활·근로·세무·부동산·이미지 실무 도구 모음.">
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-bar">
+      <span class="badge">무료 공개 v1.1 (광고·결제·회원가입 없음 · 외부 요청 0건)</span>
+      <button type="button" class="theme-btn" id="theme-toggle">다크/라이트 전환</button>
+    </div>
+    <h1>바로툴 허브 (BaroTool Hub)</h1>
+    <p class="lede">설치·로그인·서버 전송 없이 내 브라우저 안에서 즉시 계산·변환합니다. 외부 CDN·폰트·분석·광고·결제 스크립트가 전혀 없습니다.</p>
+    <p class="basis">연도별 고시값(최저임금·세율표 등)을 내장하지 않고, 화면에 입력한 값만으로 계산합니다. 각 도구의 법적 근거 조항은 도구 설명에 표시합니다.</p>
+  </header>
+
+  <nav class="toolbar" aria-label="도구 검색 및 분류">
+    <div class="search-row">
+      <input type="search" id="tool-search" placeholder="도구 이름·키워드 검색 (예: 퇴직금, 3.3%, 부가세, 전월세, 이미지)" aria-label="도구 검색">
+      <button type="button" class="btn-ghost" id="search-clear">초기화</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="카테고리 필터">
+      <button type="button" class="tab-btn active" data-filter="all">전체 (15)</button>
+      <button type="button" class="tab-btn" data-filter="work">근로·급여</button>
+      <button type="button" class="tab-btn" data-filter="tax">세무·사업</button>
+      <button type="button" class="tab-btn" data-filter="life">부동산·생활</button>
+      <button type="button" class="tab-btn" data-filter="util">날짜·변환·유틸</button>
+    </div>
+    <div class="search-meta" id="search-status">전체 15개 도구 표시 중</div>
+  </nav>
+
+  <div class="search-meta hidden" id="recent-tool"></div>
+
+  <div class="empty-state hidden" id="empty-state">조건에 맞는 도구가 없습니다. 검색어를 지우거나 ‘전체’ 탭을 선택해 주세요.</div>
+
+  <section class="tool" id="age" data-cat="util" data-keywords="만나이 나이 생일 연나이 세는나이 행정기본법">
+    <div class="tool-head">
+      <h2>1. 만 나이 계산기 <a class="anchor-link" href="#age" aria-label="만 나이 계산기 링크">#</a></h2>
+      <span class="cat-tag">날짜·변환·유틸</span>
+    </div>
+    <p class="hint">생일이 지났는지에 따라 만 나이가 달라집니다. 연 나이·세는 나이도 함께 보여 줍니다.</p>
+    <div class="row">
+      <label>생년월일<input type="date" id="age-birth"></label>
+      <label>기준일<input type="date" id="age-today"></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="age">계산하기</button>
+      <button type="button" class="copy-btn" data-copy="age-out">결과 복사</button>
+      <span class="copy-note" id="age-copy-note"></span>
+    </div>
+    <output class="out" id="age-out"></output>
+    <p class="basis">근거: 행정기본법 제7조의2(2023-06-28 시행) — 법령·계약 등에서 만 나이를 원칙으로 사용</p>
+  </section>
+
+  <section class="tool" id="days" data-cat="util" data-keywords="날짜 차이 일수 디데이 D-day 며칠 윤년 N일후 N일전">
+    <div class="tool-head">
+      <h2>2. 날짜 차이 · N일 전후 계산기 <a class="anchor-link" href="#days" aria-label="날짜 계산기 링크">#</a></h2>
+      <span class="cat-tag">날짜·변환·유틸</span>
+    </div>
+    <p class="hint">두 날짜 사이의 일수를 세거나, 특정 날짜에서 달력 기준으로 N일 전·후 날짜를 구합니다.</p>
+    <div class="row">
+      <label>시작일<input type="date" id="days-from"></label>
+      <label>끝일<input type="date" id="days-to"></label>
+      <label class="wide"><span class="inline-check"><input type="checkbox" id="days-include">시작일 포함해서 세기</span></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="days">일수 계산</button>
+      <button type="button" class="copy-btn" data-copy="days-out">결과 복사</button>
+      <span class="copy-note" id="days-copy-note"></span>
+    </div>
+    <output class="out" id="days-out"></output>
+
+    <div class="sub-block">
+      <h3>N일 전·후 날짜 구하기</h3>
+      <div class="row">
+        <label>기준일<input type="date" id="add-base"></label>
+        <label>더할 일수 (음수면 이전)<input type="number" id="add-n" value="30" step="1" inputmode="numeric"></label>
+      </div>
+      <div class="actions">
+        <button type="button" data-run="add">날짜 구하기</button>
+        <button type="button" class="copy-btn" data-copy="add-out">결과 복사</button>
+        <span class="copy-note" id="add-copy-note"></span>
+      </div>
+      <output class="out" id="add-out"></output>
+    </div>
+    <p class="basis">근거: 그레고리력 달력 연산(윤년 2월 29일 및 연도 넘김 자동 반영)</p>
+  </section>
+
+  <section class="tool" id="severance" data-cat="work" data-keywords="퇴직금 평균임금 재직일수 근속 1년 근로자퇴직급여">
+    <div class="tool-head">
+      <h2>3. 퇴직금 계산기 <a class="anchor-link" href="#severance" aria-label="퇴직금 계산기 링크">#</a></h2>
+      <span class="cat-tag">근로·급여</span>
+    </div>
+    <p class="hint">최근 3개월 임금총액과 재직일수로 법정 퇴직금을 추정합니다. 상여·수당 포함 여부는 회사 규정과 판례에 따라 다릅니다.</p>
+    <div class="row">
+      <label>최근 3개월 임금총액(원)<input type="number" id="sev-pay" value="9000000" min="0" inputmode="numeric"></label>
+      <label>3개월 총일수<input type="number" id="sev-days3m" value="92" min="1" inputmode="numeric"></label>
+      <label>재직일수<input type="number" id="sev-service" value="1095" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="severance">계산하기</button>
+      <button type="button" class="copy-btn" data-copy="sev-out">결과 복사</button>
+      <span class="copy-note" id="sev-copy-note"></span>
+    </div>
+    <output class="out" id="sev-out"></output>
+    <p class="basis">근거: 근로자퇴직급여 보장법 제8조 — 1일 평균임금 × 30일 × (재직일수/365). 계속 근로 1년(365일) 미만은 법정 대상이 아닙니다. <a href="https://www.moel.go.kr/retirementpayCal.do" target="_blank" rel="noopener noreferrer">고용노동부 퇴직금 안내 ↗</a></p>
+  </section>
+
+  <section class="tool" id="annual" data-cat="work" data-keywords="연차 유급휴가 휴가일수 근속 개근 근로기준법">
+    <div class="tool-head">
+      <h2>4. 연차 유급휴가 일수 <a class="anchor-link" href="#annual" aria-label="연차 계산기 링크">#</a></h2>
+      <span class="cat-tag">근로·급여</span>
+    </div>
+    <p class="hint">1년 미만은 개근한 달 수로, 1년 이상은 근속연수로 법정 연차 일수를 계산합니다.</p>
+    <div class="row">
+      <label>근속연수 (1년 미만은 0.5처럼 입력)<input type="number" id="al-years" value="3" min="0" step="0.1" inputmode="decimal"></label>
+      <label>1년 미만일 때 개근 월수<input type="number" id="al-months" value="0" min="0" max="11" inputmode="numeric"></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="annual">계산하기</button>
+      <button type="button" class="copy-btn" data-copy="al-out">결과 복사</button>
+      <span class="copy-note" id="al-copy-note"></span>
+    </div>
+    <output class="out" id="al-out"></output>
+    <p class="basis">근거: 근로기준법 제60조 — 1년 미만 1개월 개근 시 1일(최대 11일), 1년 이상 15일, 3년 이상 2년마다 1일 가산(최대 25일)</p>
+  </section>
+
+  <section class="tool" id="weekly" data-cat="work" data-keywords="주휴수당 알바 시급 근로시간 15시간 근로기준법">
+    <div class="tool-head">
+      <h2>5. 주휴수당 계산기 <a class="anchor-link" href="#weekly" aria-label="주휴수당 계산기 링크">#</a></h2>
+      <span class="cat-tag">근로·급여</span>
+    </div>
+    <p class="hint">단시간·아르바이트 급여 확인에 유용합니다. 1주 소정근로시간이 15시간 미만이면 법정 대상이 아닙니다.</p>
+    <div class="row">
+      <label>1주 소정근로시간<input type="number" id="wh-hours" value="20" min="0" step="0.5" inputmode="decimal"></label>
+      <label>시급(원)<input type="number" id="wh-wage" value="10030" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="weekly">계산하기</button>
+      <button type="button" class="copy-btn" data-copy="wh-out">결과 복사</button>
+      <span class="copy-note" id="wh-copy-note"></span>
+    </div>
+    <output class="out" id="wh-out"></output>
+    <p class="basis">근거: 근로기준법 제55조, 시행령 제30조 — (1주 근로시간/40)×8시간×시급(40시간 이상은 최대 8시간분)</p>
+  </section>
+
+  <section class="tool" id="freelance" data-cat="tax work" data-keywords="프리랜서 3.3 원천징수 사업소득 소득세 지방소득세 역산 실수령액 급여명세서 공제">
+    <div class="tool-head">
+      <h2>6. 프리랜서 3.3% 정산·역산 &amp; 명세서 검증 <a class="anchor-link" href="#freelance" aria-label="프리랜서 세금 및 명세서 검증 링크">#</a></h2>
+      <span class="cat-tag">세무·사업</span>
+    </div>
+    <p class="hint">사업소득 3.3%(소득세 3.0% + 지방소득세 0.3%) 원천징수 계산과 세전 역산, 그리고 실제 명세서의 세전−공제 단순 검증을 제공합니다.</p>
+
+    <h3>프리랜서 3.3% 원천징수 정산 / 세전 역산</h3>
+    <div class="row">
+      <label>입력 금액(원)<input type="number" id="fl-amt" value="3000000" min="0" step="10000" inputmode="numeric"></label>
+      <label>계산 방식<select id="fl-mode">
+        <option value="gross">세전 계약금 → 실수령액 계산</option>
+        <option value="net">희망 실수령액 → 세전 청구액 역산</option>
+      </select></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="freelance">3.3% 계산하기</button>
+      <button type="button" class="copy-btn" data-copy="fl-out">결과 복사</button>
+      <span class="copy-note" id="fl-copy-note"></span>
+    </div>
+    <output class="out" id="fl-out"></output>
+
+    <div class="sub-block">
+      <h3>급여명세서 실수령액 단순 검증 (세전 − 실제 공제)</h3>
+      <p class="hint">국민연금·건강보험 등은 개인·부양가족 조건에 따라 달라 고정 예측을 하지 않습니다. 명세서에 적힌 세전 지급액과 공제 합계를 직접 대조하세요.</p>
+      <div class="row">
+        <label>명세서 월 세전 지급액(원)<input type="number" id="ps-gross" value="3200000" min="0" inputmode="numeric"></label>
+        <label>명세서 실제 공제 합계(원)<input type="number" id="ps-ded" value="350000" min="0" inputmode="numeric"></label>
+      </div>
+      <div class="actions">
+        <button type="button" data-run="payslip">명세서 검증</button>
+        <button type="button" class="copy-btn" data-copy="ps-out">결과 복사</button>
+        <span class="copy-note" id="ps-copy-note"></span>
+      </div>
+      <output class="out" id="ps-out"></output>
+    </div>
+    <p class="basis">근거: 인적용역 사업소득 원천징수 3.3%(소득세 3% + 지방소득세 0.3%) 참고 추정치이며, 최종 종합소득세와는 다를 수 있습니다. <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238925" target="_blank" rel="noopener noreferrer">국세청 사업소득 원천징수 안내 ↗</a></p>
+  </section>
+
+  <section class="tool" id="biz" data-cat="tax" data-keywords="소상공인 부가가치세 부가세 10% 공급가액 합계 역산 마진율 플랫폼 수수료 순이익 손익분기">
+    <div class="tool-head">
+      <h2>7. 소상공인 부가세 10% · 마진율·수수료 계산기 <a class="anchor-link" href="#biz" aria-label="소상공인 부가세 마진율 링크">#</a></h2>
+      <span class="cat-tag">세무·사업</span>
+    </div>
+    <p class="hint">세금계산서·견적서용 부가세 10% 역산과 온라인 판매 플랫폼 수수료를 반영한 순이익·마진율을 한곳에서 계산합니다.</p>
+
+    <h3>부가가치세(10%) 공급가액 ↔ 합계 역산</h3>
+    <div class="row">
+      <label>금액(원)<input type="number" id="vat-amt" value="110000" min="0" inputmode="numeric"></label>
+      <label>계산 방향<select id="vat-mode">
+        <option value="fromTotal">합계금액(VAT 포함) → 공급가액·부가세 역산</option>
+        <option value="fromSupply">공급가액(VAT 별도) → 부가세·합계 계산</option>
+      </select></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="vat">부가세 계산</button>
+      <button type="button" class="copy-btn" data-copy="vat-out">결과 복사</button>
+      <span class="copy-note" id="vat-copy-note"></span>
+    </div>
+    <output class="out" id="vat-out"></output>
+
+    <div class="sub-block">
+      <h3>마진율 · 플랫폼 수수료 · 순이익 계산기</h3>
+      <div class="row">
+        <label>판매가(원)<input type="number" id="mg-sale" value="50000" min="0" inputmode="numeric"></label>
+        <label>매입 원가(원)<input type="number" id="mg-cost" value="25000" min="0" inputmode="numeric"></label>
+        <label>플랫폼·결제 수수료율(%)<input type="number" id="mg-fee" value="5.5" min="0" max="100" step="0.1" inputmode="decimal"></label>
+        <label>배송비 등 기타 비용(원)<input type="number" id="mg-extra" value="3000" min="0" inputmode="numeric"></label>
+      </div>
+      <div class="actions">
+        <button type="button" data-run="margin">마진 계산</button>
+        <button type="button" class="copy-btn" data-copy="mg-out">결과 복사</button>
+        <span class="copy-note" id="mg-copy-note"></span>
+      </div>
+      <output class="out" id="mg-out"></output>
+    </div>
+    <p class="basis">근거: 부가가치세율 10% 기준(합계 역산 시 공급가액 = 반올림(합계÷1.1), 부가세 = 합계−공급가액). 마진율 = 순이익÷판매가×100.</p>
+  </section>
+
+  <section class="tool" id="housing" data-cat="life" data-keywords="전세 월세 전월세 전환율 주거비 대출이자 기회비용 보증금 비교 부동산">
+    <div class="tool-head">
+      <h2>8. 전월세 전환율 · 월 주거비 비교기 <a class="anchor-link" href="#housing" aria-label="전월세 비교기 링크">#</a></h2>
+      <span class="cat-tag">부동산·생활</span>
+    </div>
+    <p class="hint">전세대출 이자, 내 보유 자본의 예금 기회비용, 관리비를 모두 반영해 전세와 월세의 월 실질 주거비를 비교합니다.</p>
+    <div class="row">
+      <label>전세 보증금(만 원)<input type="number" id="hs-jdep" value="25000" min="0" inputmode="decimal"></label>
+      <label>내 보유 현금(만 원)<input type="number" id="hs-jcash" value="5000" min="0" inputmode="decimal"></label>
+      <label>전세대출 금리(연 %)<input type="number" id="hs-jrate" value="3.8" min="0" max="100" step="0.1" inputmode="decimal"></label>
+      <label>전세 월 관리비(만 원)<input type="number" id="hs-jmgmt" value="15" min="0" step="0.1" inputmode="decimal"></label>
+    </div>
+    <div class="row">
+      <label>월세 보증금(만 원)<input type="number" id="hs-wdep" value="3000" min="0" inputmode="decimal"></label>
+      <label>월세(만 원)<input type="number" id="hs-wrent" value="85" min="0" step="0.1" inputmode="decimal"></label>
+      <label>예금 기회비용(연 %)<input type="number" id="hs-opprate" value="3.0" min="0" max="100" step="0.1" inputmode="decimal"></label>
+      <label>월세 월 관리비(만 원)<input type="number" id="hs-wmgmt" value="15" min="0" step="0.1" inputmode="decimal"></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="housing">비교 계산하기</button>
+      <button type="button" class="copy-btn" data-copy="hs-out">결과 복사</button>
+      <span class="copy-note" id="hs-copy-note"></span>
+    </div>
+    <output class="out" id="hs-out"></output>
+    <p class="basis">안내: 예금 기회비용은 실제 현금 지출이 아니며 대출 원금 상환·보증료·세금·중개보수는 포함하지 않습니다. 전환율은 (월세×1200)÷(전세보증금−월세보증금)으로 계산하며 법정 상한이 아닙니다. <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031475579" target="_blank" rel="noopener noreferrer">주택임대차보호법 전환율 조문 ↗</a></p>
+  </section>
+
+  <section class="tool" id="area" data-cat="life" data-keywords="평 제곱미터 면적 아파트 부동산 변환">
+    <div class="tool-head">
+      <h2>9. 평 ↔ 제곱미터(㎡) 변환 <a class="anchor-link" href="#area" aria-label="평 제곱미터 변환 링크">#</a></h2>
+      <span class="cat-tag">부동산·생활</span>
+    </div>
+    <p class="hint">부동산 공고(㎡)와 생활 단위(평)를 즉시 오가며 변환합니다.</p>
+    <div class="row">
+      <label>면적<input type="number" id="area-value" value="24" min="0" step="0.01" inputmode="decimal"></label>
+      <label>단위<select id="area-unit"><option value="pyeong">평 → ㎡</option><option value="m2">㎡ → 평</option></select></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="area">변환하기</button>
+      <button type="button" class="copy-btn" data-copy="area-out">결과 복사</button>
+      <span class="copy-note" id="area-copy-note"></span>
+    </div>
+    <output class="out" id="area-out"></output>
+    <p class="basis">근거: 1평 = 400/121㎡ ≈ 3.305785㎡ (법정 계량 정의값 사용)</p>
+  </section>
+
+  <section class="tool" id="text" data-cat="util" data-keywords="글자수 바이트 UTF-8 자소서 공백제외 줄수 텍스트">
+    <div class="tool-head">
+      <h2>10. 글자수 · 바이트 세기 <a class="anchor-link" href="#text" aria-label="글자수 세기 링크">#</a></h2>
+      <span class="cat-tag">날짜·변환·유틸</span>
+    </div>
+    <p class="hint">자기소개서·지원서·블로그 글자수 제한을 맞출 때 사용합니다. 공백 포함/제외와 UTF-8 바이트를 동시에 보여 줍니다.</p>
+    <div class="row">
+      <label class="wide">내용<textarea id="text-input" placeholder="여기에 문장을 입력하거나 붙여 넣으세요"></textarea></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="text">세기</button>
+      <button type="button" class="copy-btn" data-copy="text-out">결과 복사</button>
+      <span class="copy-note" id="text-copy-note"></span>
+    </div>
+    <output class="out" id="text-out"></output>
+    <p class="basis">근거: 유니코드 문자 수 기준(이모지 1자 처리), 바이트는 UTF-8 인코딩 기준</p>
+  </section>
+
+  <section class="tool" id="unit" data-cat="util" data-keywords="단위 변환 길이 무게 온도 cm m inch kg lb 섭씨 화씨">
+    <div class="tool-head">
+      <h2>11. 단위 변환 <a class="anchor-link" href="#unit" aria-label="단위 변환 링크">#</a></h2>
+      <span class="cat-tag">날짜·변환·유틸</span>
+    </div>
+    <p class="hint">길이(cm·m·inch), 무게(kg·lb), 온도(℃·℉)를 같은 종류끼리 정확하게 변환합니다.</p>
+    <div class="row">
+      <label>값<input type="number" id="unit-value" value="1" step="0.01" inputmode="decimal"></label>
+      <label>변환 전<select id="unit-from"><option value="cm">cm</option><option value="m">m</option><option value="inch" selected>inch</option><option value="kg">kg</option><option value="lb">lb</option><option value="c">℃</option><option value="f">℉</option></select></label>
+      <label>변환 후<select id="unit-to"><option value="cm" selected>cm</option><option value="m">m</option><option value="inch">inch</option><option value="kg">kg</option><option value="lb">lb</option><option value="c">℃</option><option value="f">℉</option></select></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="unit">변환하기</button>
+      <button type="button" class="copy-btn" data-copy="unit-out">결과 복사</button>
+      <span class="copy-note" id="unit-copy-note"></span>
+    </div>
+    <output class="out" id="unit-out"></output>
+    <p class="basis">근거: 1 inch = 2.54cm, 1kg = 2.2046226218lb (국제단위계 정의값)</p>
+  </section>
+
+  <section class="tool" id="pct" data-cat="util" data-keywords="퍼센트 백분율 할인 인상률 변화율 비율">
+    <div class="tool-head">
+      <h2>12. 퍼센트(%) 계산기 <a class="anchor-link" href="#pct" aria-label="퍼센트 계산기 링크">#</a></h2>
+      <span class="cat-tag">날짜·변환·유틸</span>
+    </div>
+    <p class="hint">할인 금액, 목표 대비 달성률, 전후 증감률을 한 번에 계산합니다.</p>
+    <div class="row">
+      <label>계산 종류<select id="pct-mode">
+        <option value="of">A의 B%</option>
+        <option value="rate">A 대비 B는 몇 %</option>
+        <option value="change">A → B 변화율(%)</option>
+      </select></label>
+      <label>A<input type="number" id="pct-a" value="200" inputmode="decimal"></label>
+      <label>B<input type="number" id="pct-b" value="15" inputmode="decimal"></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="pct">계산하기</button>
+      <button type="button" class="copy-btn" data-copy="pct-out">결과 복사</button>
+      <span class="copy-note" id="pct-copy-note"></span>
+    </div>
+    <output class="out" id="pct-out"></output>
+    <p class="basis">근거: 일반 백분율 정의(기준값 0인 비율/변화율은 자동 차단)</p>
+  </section>
+
+  <section class="tool" id="bmi" data-cat="life" data-keywords="BMI 체질량지수 비만 키 몸무게 건강">
+    <div class="tool-head">
+      <h2>13. BMI(체질량지수) 계산기 <a class="anchor-link" href="#bmi" aria-label="BMI 계산기 링크">#</a></h2>
+      <span class="cat-tag">부동산·생활</span>
+    </div>
+    <p class="hint">대한비만학회 아시아-태평양 기준에 따라 판정합니다. 근육량과 체형은 반영되지 않습니다.</p>
+    <div class="row">
+      <label>키(cm)<input type="number" id="bmi-h" value="170" min="1" step="0.1" inputmode="decimal"></label>
+      <label>몸무게(kg)<input type="number" id="bmi-w" value="65" min="1" step="0.1" inputmode="decimal"></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="bmi">계산하기</button>
+      <button type="button" class="copy-btn" data-copy="bmi-out">결과 복사</button>
+      <span class="copy-note" id="bmi-copy-note"></span>
+    </div>
+    <output class="out" id="bmi-out"></output>
+    <p class="basis">근거: 체중(kg) ÷ 신장(m)² — 대한비만학회 기준: 18.5 미만 저체중, 23 이상 비만 전단계, 25 이상 비만</p>
+  </section>
+
+  <section class="tool" id="lotto" data-cat="life" data-keywords="로또 번호 추첨 랜덤 6/45">
+    <div class="tool-head">
+      <h2>14. 로또 6/45 번호 생성기 <a class="anchor-link" href="#lotto" aria-label="로또 번호 생성기 링크">#</a></h2>
+      <span class="cat-tag">부동산·생활</span>
+    </div>
+    <p class="hint">1부터 45까지 중복 없이 6개 숫자를 오름차순으로 뽑습니다. 서버로 어떤 데이터도 보내지 않습니다.</p>
+    <div class="actions">
+      <button type="button" data-run="lotto">번호 뽑기</button>
+      <button type="button" class="copy-btn" data-copy="lotto-out">결과 복사</button>
+      <span class="copy-note" id="lotto-copy-note"></span>
+    </div>
+    <output class="out" id="lotto-out"></output>
+    <p class="basis">근거: 브라우저 로컬 난수 피셔-예이츠 셔플 — 당첨 확률과는 무관합니다</p>
+  </section>
+
+  <section class="tool" id="image" data-cat="util" data-keywords="이미지 변환 압축 리사이즈 WebP PNG JPEG 사진 용량 줄이기">
+    <div class="tool-head">
+      <h2>15. 로컬 이미지 리사이즈 · 변환 · 압축기 <a class="anchor-link" href="#image" aria-label="이미지 변환기 링크">#</a></h2>
+      <span class="cat-tag">날짜·변환·유틸</span>
+    </div>
+    <p class="hint">내 브라우저 Canvas API로만 처리해 사진이 외부 서버로 업로드되지 않습니다. (최대 20MiB, 한 변 8192px, 1,600만 픽셀 이내)</p>
+    <div class="drop-zone" id="img-drop">
+      <label for="img-file"><strong>PNG / JPEG / WebP 이미지 선택 또는 끌어다 놓기</strong></label>
+      <input type="file" id="img-file" accept="image/png,image/jpeg,image/webp">
+    </div>
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-img-w="1280" data-img-h="720">유튜브 썸네일 1280×720</button>
+      <button type="button" class="preset-btn" data-img-w="1080" data-img-h="1920">쇼츠·릴스 1080×1920</button>
+      <button type="button" class="preset-btn" data-img-w="800" data-img-h="800">블로그 정방형 800×800</button>
+      <button type="button" class="preset-btn" data-img-w="0" data-img-h="0">원본 크기 유지</button>
+    </div>
+    <div class="row">
+      <label>출력 포맷<select id="img-fmt">
+        <option value="image/webp">WebP (미지원 브라우저 자동 폴백)</option>
+        <option value="image/jpeg">JPEG (배경 흰색)</option>
+        <option value="image/png">PNG (투명 유지)</option>
+      </select></label>
+      <label>가로(px, 0=비율자동)<input type="number" id="img-w" value="0" min="0" step="1" inputmode="numeric"></label>
+      <label>세로(px, 0=비율자동)<input type="number" id="img-h" value="0" min="0" step="1" inputmode="numeric"></label>
+      <label>품질(0.1~1.0)<input type="number" id="img-q" value="0.85" min="0.1" max="1" step="0.05" inputmode="decimal"></label>
+    </div>
+    <div class="actions">
+      <button type="button" data-run="image">변환 및 다운로드</button>
+      <button type="button" class="copy-btn" data-copy="img-out">상태 복사</button>
+      <span class="copy-note" id="img-copy-note"></span>
+    </div>
+    <div class="preview-wrap hidden" id="img-preview-wrap">
+      <img id="img-preview" alt="선택한 이미지 미리보기">
+    </div>
+    <output class="out" id="img-out"></output>
+    <p class="basis">안내: 애니메이션 프레임과 EXIF 메타데이터(위치정보 포함)는 보안을 위해 제거되며, 가로·세로를 모두 지정하면 비율이 달라질 수 있습니다.</p>
+  </section>
+
+  <footer>
+    <p><strong>바로툴 허브 (BaroTool Hub v1.1)</strong> · 무료 공개 도구 (광고·결제·회원가입 없음)</p>
+    <p>이 페이지는 외부 CDN·웹폰트·분석기·광고·결제 스크립트를 불러오지 않으며, 모든 계산과 이미지 변환은 방문자 브라우저 안에서만 처리됩니다.</p>
+    <p>계산 결과는 참고용입니다. 법정 임금·퇴직금·세금·임대차 조건은 개별 계약 및 최신 법령에 따라 달라질 수 있으므로 실제 신고·지급 전 전문가나 관계 기관(고용노동부 1350, 국세청 126) 확인을 권합니다.</p>
+  </footer>
+</div>
+<script src="assets/calc.js"></script>
+<script src="assets/image.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -11,20 +11,20 @@
   gtag('config', 'G-P548PBEVTQ');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>롤퀘스트 (QuestHub) — 게임 이벤트·배틀패스 미션 통합 트래커 (가설 검증 페이지)</title>
-<meta name="description" content="롤부터 시작하는 게임 이벤트·배틀패스 미션 통합 트래커 롤퀘스트 (QuestHub). 미션 보드와 하루 몇 판 계산기를 웹에서 바로 써볼 수 있고, 1분 설문으로 경험을 들려주시면 제품 방향을 정하는 데 쓰입니다.">
+<title>롤퀘스트(RollQuest) — 게임 이벤트·배틀패스 미션 통합 트래커 (가설 검증 페이지)</title>
+<meta name="description" content="롤부터 시작하는 게임 이벤트·배틀패스 미션 통합 트래커 롤퀘스트(RollQuest). 미션 보드와 하루 몇 판 계산기를 웹에서 바로 써볼 수 있고, 1분 설문으로 경험을 들려주시면 제품 방향을 정하는 데 쓰입니다.">
 <meta name="theme-color" content="#0b0f17">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="롤퀘스트 (QuestHub) — 게임 이벤트·배틀패스 미션 통합 트래커">
-<meta property="og:description" content="흩어진 이벤트 마감과 배틀패스 미션을 한 화면에서. 롤퀘스트 (QuestHub)는 롤부터 시작하는 통합 미션 트래커이고, 지금은 가설 검증 단계입니다.">
+<meta property="og:title" content="롤퀘스트(RollQuest) — 게임 이벤트·배틀패스 미션 통합 트래커">
+<meta property="og:description" content="흩어진 이벤트 마감과 배틀패스 미션을 한 화면에서. 롤퀘스트(RollQuest)는 롤부터 시작하는 통합 미션 트래커이고, 지금은 가설 검증 단계입니다.">
 <meta property="og:image" content="https://gka9796-sys.github.io/rollquest/assets/og-20261208.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="롤퀘스트 — 게임을 켜기 전 1분만 보세요. 오늘 남은 미션, 패스 마감 D-day, 하루 몇 판.">
-<meta property="og:site_name" content="롤퀘스트 (QuestHub)">
+<meta property="og:site_name" content="롤퀘스트(RollQuest)">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="롤퀘스트 (QuestHub) — 게임을 켜기 전 1분">
+<meta name="twitter:title" content="롤퀘스트(RollQuest) — 게임을 켜기 전 1분">
 <meta name="twitter:description" content="오늘 남은 미션, 패스 마감 D-day, 하루 몇 판이면 되는지 한 화면에. 가입 없이 무료.">
 <meta name="twitter:image" content="https://gka9796-sys.github.io/rollquest/assets/og-20261208.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236c8cff'/%3E%3Cpath d='M20 34l7 7 17-18' fill='none' stroke='%230b0f17' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -154,7 +154,7 @@
   .nav a { text-decoration: none; white-space: nowrap; }
   .nav a:hover { color: var(--text); }
   .header-btns { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-  /* 본문 폭이 1080px로 고정이라 내비를 5개로 유지한다(나머지는 스크롤로 도달) */
+  /* 좁은 헤더에서는 부가 링크를 숨기고 하단 허브에서 제공한다. */
   .nav .nav-opt { display: none; }
   @media (max-width: 1280px) {
     .nav { gap: 13px; font-size: .84rem; }
@@ -162,6 +162,9 @@
   @media (min-width: 940px) {
     .nav { display: flex; margin-left: auto; }
     .header-btns { margin-left: 8px; }
+  }
+  @media (min-width: 1040px) {
+    .nav .nav-tool { display: inline; }
   }
   @media (max-width: 640px) {
     .header-mvp { display: none; }
@@ -610,6 +613,12 @@
     font-size: .82rem;
     color: var(--muted-2);
   }
+  .hub-links { margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 2; text-wrap: balance; }
+  .hub-links a { color: inherit; white-space: nowrap; text-underline-offset: 3px; }
+  .card-link { color: inherit; text-decoration: none; }
+  .card-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .tools-more { margin: 14px 0 0; font-size: .85rem; color: var(--muted); line-height: 1.9; }
+  .tools-more a { color: #a9baff; text-underline-offset: 3px; }
   .footer-grid { display: grid; gap: 18px; }
   @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.2fr 1fr; gap: 32px; } }
   .site-footer strong { color: var(--muted); font-weight: 700; }
@@ -747,10 +756,12 @@
           <path d="M5 12.6l4.2 4.2L19 6.6"/>
         </svg>
       </span>
-      <span>롤퀘스트<small>QuestHub · 롤부터 시작하는 미션 트래커</small></span>
+      <span>롤퀘스트<small>RollQuest · 롤부터 시작하는 미션 트래커</small></span>
     </a>
 
     <nav class="nav" aria-label="주요 섹션">
+      <a href="web-mvp/" class="nav-opt nav-tool">미션 보드</a>
+      <a href="bxp/" class="nav-opt nav-tool">마감 계산기</a>
       <a href="#demo">MVP 체험</a>
       <a href="#when">언제 쓰나</a>
       <a href="#problem" class="nav-opt">문제</a>
@@ -792,7 +803,7 @@
 
         <div class="cta-row">
           <a class="btn btn-primary"
-             href="https://docs.google.com/forms/d/e/1FAIpQLSeT_jK37prePDWz_kis_ILXwX2u6yiqC4rvBX6UDWjXFxKjyg/viewform"
+             href="https://docs.google.com/forms/d/e/1FAIpQLSd04PmkFxfTsr6JZm5oLEQVGwaoTdAJVu-nTrtd__F3BqeI0A/viewform"
              target="_blank" rel="noopener noreferrer">
             1분 설문 참여하기
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
@@ -806,7 +817,7 @@
 
         <p class="micro">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7c8ba1" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-          <span>객관식 6문항 + 선택 1문항, 약 1분. 이름·이메일은 묻지 않고 응답은 익명으로 처리됩니다. 설문은 아래 <a href="#survey" style="color:#a9baff">이 페이지 안</a>에서 바로 답할 수 있습니다.</span>
+          <span>객관식 7문항, 약 1분. 이름·이메일은 묻지 않고 응답은 익명으로 처리됩니다. 설문은 아래 <a href="#survey" style="color:#a9baff">이 페이지 안</a>에서 바로 답할 수 있습니다.</span>
         </p>
       </div>
 
@@ -877,6 +888,48 @@
           <li><b>기기 저장</b><span>localStorage</span></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ================= TOOLS ================= -->
+  <section id="tools" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="sec-num"><b>도구</b> 한눈에</p>
+        <h2 id="tools-title">지금 열 수 있는 롤퀘스트 도구 전부</h2>
+        <p>모두 가입·로그인 없이 브라우저에서 바로 열리고, 입력한 내용은 기기에만 남습니다. 화면의 미션·패스 수치는 예시입니다.</p>
+      </div>
+      <div class="cards c3">
+        <article class="card">
+          <h3><a class="card-link" href="web-mvp/">미션 보드 (웹 MVP)</a></h3>
+          <p>계정 별칭·게임별로 미션과 마감을 관리하고, 스크린샷 OCR로 미션을 등록하는 ‘오늘 1분’ 화면입니다.</p>
+        </article>
+        <article class="card">
+          <h3><a class="card-link" href="bxp/">마감 계산기 (BXP)</a></h3>
+          <p>남은 단계와 판당 평균 BXP(기본 45.5)로 배틀패스 마감까지 하루 몇 판이 필요한지 계산합니다.</p>
+        </article>
+        <article class="card">
+          <h3><a class="card-link" href="scanner.html">스크린샷 인식</a></h3>
+          <p>미션 화면 캡처를 올리면 브라우저 안에서 글자를 읽어 미션 목록으로 바꿔 체험판으로 넘깁니다.</p>
+        </article>
+        <article class="card">
+          <h3><a class="card-link" href="app.html">체험판 (MVP)</a></h3>
+          <p>예시 미션 체크 보드, 마감 카운트다운, ‘하루 몇 판’ 계산기. 미션·보상 기준을 가장 자세히 적어 둔 화면입니다.</p>
+        </article>
+        <article class="card">
+          <h3><a class="card-link" href="rollquest-app/">미니앱 — 패스 미션 보드</a></h3>
+          <p>앱인토스·와플에서 열리는 모바일 화면입니다. 퀘몽 캐릭터, LoL/TFT 전환, 현황 카드 PNG 공유를 담았습니다.</p>
+        </article>
+        <article class="card">
+          <h3><a class="card-link" href="world/">14개 언어 안내</a></h3>
+          <p>한국어·영어·일본어 등 14개 언어로 된 소개 페이지와 언어별 1분 설문입니다.</p>
+        </article>
+      </div>
+      <p class="tools-more">
+        함께 보기: <a href="legal/">법적 고지</a> · <a href="https://github.com/gka9796-sys/rollquest">소스 저장소(GitHub)</a> · <a href="https://github.com/gka9796-sys/rollquest-helper/releases/tag/v0.3.0-trial">체험판 도우미 v0.3 (Windows·Mac)</a>
+      </p>
     </div>
   </section>
 
@@ -1138,24 +1191,24 @@
       <div class="survey-grid">
         <div class="survey-copy">
           <p class="lead-sm">
-            문항은 7개이고, 6번은 동의 선택, 7번 이메일은 선택입니다. 이름·닉네임·게임 계정은 묻지 않습니다. 다른 언어 안내는 아래 <a href="world/" style="color:#a9baff">14개 언어 페이지</a>에 있습니다.
+            객관식 7문항이고 한 문항에 하나씩만 고르면 됩니다. 이름·이메일·게임 계정은 묻지 않습니다. 다른 언어 안내는 아래 <a href="world/" style="color:#a9baff">14개 언어 페이지</a>에 있습니다.
           </p>
           <ul class="q-mini">
-            <li><span class="n">1</span><span>최근 30일 동안 플레이한 게임은?</span></li>
-            <li><span class="n">2</span><span>최근 30일 동안 미션이나 이벤트 보상을 놓친 횟수</span></li>
-            <li><span class="n">3</span><span>미션·이벤트 정보를 가장 최근에 확인한 방법</span></li>
-            <li><span class="n">4</span><span>가장 최근에 가장 불편했던 점</span></li>
-            <li><span class="n">5</span><span>스크린샷에서 미션을 읽어 확인·저장하는 무료 기능을 쓸 의향</span></li>
-            <li><span class="n">6</span><span>이메일 안내 동의 <span class="opt">(선택)</span></span></li>
-            <li><span class="n">7</span><span>베타 안내 이메일 <span class="opt">(선택)</span></span></li>
+            <li><span class="n">1</span><span>최근 30일 동안 롤·롤체를 플레이한 날 수</span></li>
+            <li><span class="n">2</span><span>최근 알게 된 이벤트·미션을 처음 발견한 곳</span></li>
+            <li><span class="n">3</span><span>클라이언트에서 미션을 확인할 때 가장 어려웠던 부분</span></li>
+            <li><span class="n">4</span><span>찾거나 이해하기 어려웠을 때 처음 한 행동</span></li>
+            <li><span class="n">5</span><span>받고 싶던 보상을 실제로 받은 정도</span></li>
+            <li><span class="n">6</span><span>미션·보상을 확인하고 관리할 때의 불편함 (1~5점)</span></li>
+            <li><span class="n">7</span><span>조건·진행·보상·마감을 한곳에서 보는 무료 도구를 쓸 의향</span></li>
           </ul>
 
           <details class="evidence">
             <summary>응답은 어떻게 쓰이나요?</summary>
             <ul>
-              <li>문항 2·4로 ‘불편이 실제로 있는지’를, 문항 5로 ‘만들 가치가 있는지’를 판단합니다.</li>
-              <li>기준: 응답 10건 이상에서 불편 경험 50% 이상 그리고 이용 의향 40% 이상이면 다음 단계로 갑니다.</li>
-              <li>응답은 익명으로 집계하고, 7번에 남긴 이메일은 베타 안내 1회에만 씁니다.</li>
+              <li>문항 3으로 ‘불편이 실제로 있는지’를, 문항 7로 ‘만들 가치가 있는지’를 판단합니다.</li>
+              <li>기준: 최근 30일 안에 국내에서 플레이한 응답 30건에서 어려움 50% 이상, 이용 의향 60% 이상이면 다음 단계로 갑니다.</li>
+              <li>응답은 익명으로 집계하고, 이메일은 받지 않습니다.</li>
               <li>설문은 체험 신청이 아니며, 응답만으로 개인정보가 쌓이지 않습니다.</li>
             </ul>
           </details>
@@ -1164,20 +1217,20 @@
         <div class="embed-shell">
           <div class="embed-bar">
             <span class="dot3" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>롤퀘스트 | 최근 30일 미션 경험 조사</span>
+            <span>롤퀘스트 | 롤·롤체 미션 이용 경험 조사</span>
             <span class="url">docs.google.com/forms</span>
           </div>
           <iframe
             class="embed-frame"
-            src="https://docs.google.com/forms/d/e/1FAIpQLSeT_jK37prePDWz_kis_ILXwX2u6yiqC4rvBX6UDWjXFxKjyg/viewform?embedded=true"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSd04PmkFxfTsr6JZm5oLEQVGwaoTdAJVu-nTrtd__F3BqeI0A/viewform?embedded=true"
             title="롤퀘스트 1분 설문 (Google Forms)"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
-            설문을 불러오지 못했습니다. <a href="https://docs.google.com/forms/d/e/1FAIpQLSeT_jK37prePDWz_kis_ILXwX2u6yiqC4rvBX6UDWjXFxKjyg/viewform" target="_blank" rel="noopener noreferrer">새 창에서 열기</a>
+            설문을 불러오지 못했습니다. <a href="https://docs.google.com/forms/d/e/1FAIpQLSd04PmkFxfTsr6JZm5oLEQVGwaoTdAJVu-nTrtd__F3BqeI0A/viewform" target="_blank" rel="noopener noreferrer">새 창에서 열기</a>
           </iframe>
           <div class="embed-foot">
             <span>응답은 익명으로 집계됩니다. Google Forms로 제출됩니다.</span>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeT_jK37prePDWz_kis_ILXwX2u6yiqC4rvBX6UDWjXFxKjyg/viewform" target="_blank" rel="noopener noreferrer">새 창에서 열기</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd04PmkFxfTsr6JZm5oLEQVGwaoTdAJVu-nTrtd__F3BqeI0A/viewform" target="_blank" rel="noopener noreferrer">새 창에서 열기</a>
           </div>
         </div>
       </div>
@@ -1241,11 +1294,11 @@
         </details>
         <details>
           <summary>설문에서 무엇을 묻나요?</summary>
-          <p class="a">최근 30일에 미션·이벤트 보상을 놓친 적이 있는지, 정보를 어떤 방법으로 확인했는지, 무엇이 가장 불편했는지, 스크린샷에서 미션을 읽어 주는 무료 기능을 쓸 의향이 있는지를 묻습니다. 7문항이고 6번 동의·7번 이메일은 선택입니다.</p>
+          <p class="a">최근 30일에 며칠 플레이했는지, 미션을 어디서 알게 됐는지, 무엇이 어려웠고 그때 무엇을 했는지, 원하던 보상을 받았는지, 얼마나 불편했는지, 한곳에서 보는 무료 도구를 쓸 의향이 있는지를 묻습니다. 객관식 7문항입니다.</p>
         </details>
         <details>
           <summary>응답은 어떻게 쓰이나요?</summary>
-          <p class="a">응답은 익명으로 집계해 제품 방향을 정하는 데만 씁니다. 이름·이메일은 필수로 받지 않습니다.</p>
+          <p class="a">응답은 익명으로 집계해 제품 방향을 정하는 데만 씁니다. 이름·이메일은 받지 않습니다.</p>
         </details>
         <details>
           <summary>계정 정보를 요구하나요?</summary>
@@ -1257,7 +1310,7 @@
         </details>
         <details>
           <summary>라이엇 게임즈와 관련이 있나요?</summary>
-          <p class="a">아니요. 롤퀘스트 (QuestHub)는 라이엇 게임즈와 무관한 개인 프로젝트입니다. 특정 게임사의 승인이나 후원을 받지 않았습니다.</p>
+          <p class="a">아니요. 롤퀘스트(RollQuest)는 라이엇 게임즈와 무관한 개인 프로젝트입니다. 특정 게임사의 승인이나 후원을 받지 않았습니다.</p>
         </details>
         <details>
           <summary>왜 롤부터 시작하나요?</summary>
@@ -1294,7 +1347,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <p><strong>롤퀘스트 (QuestHub)</strong> — 롤부터 시작하는 게임 이벤트·배틀패스 미션 통합 트래커 (가설 검증 프로젝트)</p>
+        <p><strong>롤퀘스트(RollQuest)</strong> — 롤부터 시작하는 게임 이벤트·배틀패스 미션 통합 트래커 (가설 검증 프로젝트)</p>
         <p>코드잇 스프린트 IT 창업가 과정 7기 · 2026년 11월</p>
         <p><a href="app.html">MVP 체험판 열기</a> · <a href="scanner.html">스크린샷 인식</a> · 의견은 <a href="#survey">이 페이지 안 1분 설문</a>으로 받고 있습니다.</p>
       </div>
@@ -1305,16 +1358,21 @@
     </div>
 
     <p class="legal" lang="en">
-      롤퀘스트 (QuestHub) is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games
+      롤퀘스트(RollQuest) is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games
       or anyone officially involved in producing or managing Riot Games properties. Riot Games and all
       associated properties are trademarks or registered trademarks of Riot Games, Inc.
     </p>
     <p class="legal" style="margin-top:8px">
-      롤퀘스트 (QuestHub)는 Riot Games가 보증하지 않으며, Riot Games 또는 리그 오브 레전드의 제작·관리와 공식적으로
+      롤퀘스트(RollQuest)는 Riot Games가 보증하지 않으며, Riot Games 또는 리그 오브 레전드의 제작·관리와 공식적으로
       관련된 사람들의 견해나 의견을 반영하지 않습니다. Riot Games 및 관련 자산은 Riot Games, Inc.의
       상표 또는 등록 상표입니다. 리그 오브 레전드, 전략적 팀 전투, 발로란트는 Riot Games, Inc.의 상표이며,
       다른 게임 이름과 상표는 각 권리자에게 있습니다.
     </p>
+    <nav class="hub-links" aria-label="롤퀘스트 허브">
+      <a href="index.html">홈</a> · <a href="web-mvp/">미션 보드</a> · <a href="bxp/">마감 계산기</a> ·
+      <a href="scanner.html">스크린샷 인식</a> · <a href="app.html">체험판</a> · <a href="rollquest-app/">미니앱</a> ·
+      <a href="world/">14개 언어</a> · <a href="legal/">법적 고지</a> · <a href="https://github.com/gka9796-sys/rollquest">GitHub</a>
+    </nav>
   </div>
 </footer>
 <script id="rq-survey-metrics">
