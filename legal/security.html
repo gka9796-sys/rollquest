@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보안·투명성 — RollQuest</title>
+<meta name="description" content="롤퀘스트(RollQuest) 보안·투명성 선언 — 읽기 전용 LCU GET 경로, 비밀번호 0, 외부 전송 0, 직접 검증 방법.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RollQuest">
+<meta property="og:title" content="보안·투명성 — RollQuest">
+<meta property="og:description" content="롤퀘스트(RollQuest) 보안·투명성 선언 — 읽기 전용 LCU GET 경로, 비밀번호 0, 외부 전송 0, 직접 검증 방법.">
+<style>
+:root{--navy:#0b0f17;--navy-2:#141b27;--paper:#ffffff;--ink:#1a2230;--muted:#5b6677;--line:#dfe5ee;--emerald:#0f9d76;--emerald-soft:#e7f7f1;--gold:#c79a2e;--bg:#f4f7fb;--radius:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.72;font-size:16px;word-break:keep-all;overflow-wrap:break-word}
+a{color:#0b6bcb;text-underline-offset:3px}
+a:hover{color:#084f96}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:10}
+.skip:focus{left:12px}
+.site-header{background:var(--navy);color:#e9eef7;border-bottom:3px solid var(--emerald)}
+.site-header .bar{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:.2px}
+.brand .dot{width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,var(--emerald),#6fe3bf);display:inline-block}
+.brand small{font-weight:500;font-size:.72rem;color:#9fb0c7;margin-left:2px}
+.site-header nav{display:flex;flex-wrap:wrap;gap:4px 6px;margin-left:auto}
+.site-header nav a{color:#c9d5e6;text-decoration:none;font-size:.9rem;padding:6px 10px;border-radius:8px}
+.site-header nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.site-header nav a[aria-current="page"]{background:rgba(15,157,118,.22);color:#8ff0d3}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.22);border-radius:9px;overflow:hidden}
+.lang button{background:transparent;border:0;color:#c9d5e6;font:inherit;font-size:.85rem;padding:5px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--emerald);color:#fff;font-weight:700}
+.lang button:hover{color:#fff}
+html[lang="ko"] .l-en{display:none}
+html[lang="en"] .l-ko{display:none}
+main.wrap{max-width:860px;margin:26px auto 48px;padding:0 16px}
+article[hidden]{display:none !important}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:34px 38px 30px;box-shadow:0 6px 24px rgba(16,24,40,.05)}
+.doc-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+.eyebrow{margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald)}
+h1{margin:0 0 8px;font-size:1.85rem;line-height:1.3;letter-spacing:-.01em;color:var(--navy)}
+.meta{margin:0;color:var(--muted);font-size:.9rem}
+.summary{margin:0 0 22px;padding:14px 16px;background:var(--emerald-soft);border-left:4px solid var(--emerald);border-radius:8px;font-size:.98rem}
+h2{margin:30px 0 10px;font-size:1.18rem;line-height:1.4;color:var(--navy);padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{margin:20px 0 6px;font-size:1.02rem;color:var(--navy)}
+p{margin:8px 0 10px}
+ul,ol{margin:8px 0 12px;padding-left:22px}
+li{margin:4px 0}
+strong{color:#12202f}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em;background:#f0f3f8;border:1px solid #e1e7f0;border-radius:5px;padding:1px 5px;word-break:break-all}
+pre{background:var(--navy);color:#dfe9f5;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.84rem;line-height:1.55}
+pre code{background:transparent;border:0;padding:0;color:inherit;word-break:normal}
+.table-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#f2f6fb;color:var(--navy);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.note{font-size:.91rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 4px}
+.card{display:block;text-decoration:none;color:inherit;background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--emerald);transform:translateY(-1px);color:inherit}
+.card h2{border:0;margin:0 0 4px;padding:0;font-size:1.06rem}
+.card p{margin:0;color:var(--muted);font-size:.9rem}
+.contact{margin-top:28px;padding:16px 18px;background:#f8fafd;border:1px solid var(--line);border-radius:10px}
+.contact h2{margin-top:0;border-bottom:0;padding-bottom:0}
+.site-footer{max-width:860px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font-size:.84rem;line-height:1.65}
+.site-footer .disc{padding-top:14px;border-top:1px solid var(--line)}
+.site-footer .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+.site-footer a{color:#3d5a7a}
+@media (max-width:640px){
+article{padding:24px 18px 20px;border-radius:12px}
+h1{font-size:1.5rem}
+main.wrap{margin-top:16px}
+.site-header nav a{padding:5px 7px;font-size:.84rem}
+table{font-size:.86rem}
+}
+@media print{
+body{background:#fff}
+.site-header,.lang,.site-footer .links{display:none}
+article{border:0;box-shadow:none;padding:0}
+main.wrap{max-width:none;margin:0}
+}
+</style>
+</head>
+<body data-title-ko="보안·투명성 — RollQuest" data-title-en="Security & Transparency — RollQuest">
+<a class="skip" href="#content"><span class="l-ko">본문으로 건너뛰기</span><span class="l-en">Skip to content</span></a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>RollQuest <small>QuestHub</small></a>
+    <nav aria-label="Legal">
+      <a href="./"><span class="l-ko">법적 고지</span><span class="l-en">Legal</span></a><a href="privacy.html"><span class="l-ko">개인정보처리방침</span><span class="l-en">Privacy</span></a><a href="terms.html"><span class="l-ko">이용약관</span><span class="l-en">Terms</span></a><a href="security.html" aria-current="page"><span class="l-ko">보안·투명성</span><span class="l-en">Security</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko">한국어</button>
+      <button type="button" data-lang-btn="en">English</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="content">
+<article data-lang="ko" lang="ko">
+
+<div class="doc-head">
+  <p class="eyebrow">법적 문서 · Legal</p>
+  <h1>보안·투명성 선언</h1>
+  <p class="meta">시행일: 2026-12-30 · 대상: 롤퀘스트 도우미(rollquest-helper) · RollQuest Overwolf 앱 · 웹 도구</p>
+</div>
+<p class="summary">롤퀘스트가 <strong>무엇을 읽고, 무엇을 저장하고, 무엇을 절대 하지 않는지</strong>를 한곳에 적었습니다. 데스크톱 도우미의 코드는 100% 공개되어 있으니, 아래 "직접 검증하는 방법"으로 직접 확인할 수 있습니다.</p>
+
+<h2>한눈에</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>항목</th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td>클라이언트 접근</td><td><strong>읽기 전용</strong> — 롤 클라이언트 로컬 API(LCU)로 <strong>GET 요청만</strong> 보냅니다. 게임 상태를 바꾸는 POST·PUT·PATCH·DELETE 요청은 코드에 없습니다.</td></tr>
+    <tr><td>연결 범위</td><td><strong>내 PC 안에서만</strong> — <code>https://127.0.0.1:&lt;클라이언트 포트&gt;</code> (로컬). 밖으로 나가는 요청은 없습니다.</td></tr>
+    <tr><td>비밀번호</td><td><strong>묻지도, 받지도, 저장하지도 않습니다.</strong> 라이엇 계정 비밀번호를 입력하는 칸이 없습니다.</td></tr>
+    <tr><td>클라이언트 자격 증명</td><td>롤 클라이언트가 실행 중일 때 프로세스/<code>lockfile</code>에서 로컬 API 포트와 임시 토큰을 읽어 <strong>메모리에서만</strong> 사용하고 저장하지 않습니다. (클라이언트를 껐다 켜면 바뀌는 값)</td></tr>
+    <tr><td>외부 서버 전송</td><td><strong>0건</strong> — 계정 서버·분석 도구·광고·원격 측정(telemetry) 없음.</td></tr>
+    <tr><td>소스 공개</td><td><strong>100% 공개</strong> (<a href="https://github.com/gka9796-sys/rollquest-helper">github.com/gka9796-sys/rollquest-helper</a>). 빌드는 GitHub Actions 무료 러너에서 공개 스크립트로만 이루어집니다.</td></tr>
+    <tr><td>게임 조작</td><td><strong>없음</strong> — 챔피언 선택·큐 잡기·구매·채팅 등 아무 동작도 대신 하지 않습니다. 게임 화면 위에 덮는 오버레이도 없습니다.</td></tr>
+    <tr><td>다른 플레이어 정보</td><td><strong>없음</strong> — 전적 분석, MMR 계산, 상대 정보 수집 기능이 없습니다.</td></tr>
+    <tr><td>휴대폰 보기(선택)</td><td>같은 와이파이 안에서만 열리는 로컬 웹 페이지입니다. 켤 때만 별도 주소(접속 키 포함)가 생기고, <strong>끄면 즉시 막힙니다.</strong> 휴대폰에서는 보기만 됩니다.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>무엇을 읽나요? (LCU GET 경로 전부)</h2>
+<p><code>helper/rollquest_helper.py</code>의 <code>LCU_ENDPOINTS</code> / <code>EVENT_ENDPOINTS</code> / <code>MATCH_ENDPOINTS</code>에 있는 경로가 전부입니다.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>용도</th><th>GET 경로</th></tr></thead>
+  <tbody>
+    <tr><td>내 계정 표시</td><td><code>/lol-summoner/v1/current-summoner</code></td></tr>
+    <tr><td>롤 미션</td><td><code>/lol-missions/v1/missions</code></td></tr>
+    <tr><td>롤 미션 시리즈</td><td><code>/lol-missions/v1/series</code></td></tr>
+    <tr><td>롤체 미션(목표)</td><td><code>/lol-objectives/v1/objectives/tft</code></td></tr>
+    <tr><td>롤체 패스</td><td><code>/lol-tft-pass/v1/active-passes</code></td></tr>
+    <tr><td>롤 이벤트</td><td><code>/lol-event-hub/v1/events</code></td></tr>
+    <tr><td>이벤트 패스 경험치</td><td><code>/lol-event-hub/v1/events/{eventId}/reward-track/xp</code></td></tr>
+    <tr><td>이벤트 패스 보상 목록</td><td><code>/lol-event-hub/v1/events/{eventId}/reward-track/items</code></td></tr>
+    <tr><td>최근 경기 <strong>번호만</strong>(판 수 세기용)</td><td><code>/lol-match-history/v1/products/lol/current-summoner/matches</code><br><code>/lol-match-history/v1/products/tft/{puuid}/matches</code></td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>경기 기록은 <strong>판 수를 세기 위해 경기 번호와 게임 길이·유형만</strong> 쓰고, 경기 내용·플레이어 정보는 저장하지 않습니다.</li>
+  <li>LCU는 라이엇이 제3자 프로그램용으로 공식 지원하는 API가 아닙니다(로컬 전용·비공식). 그래서 클라이언트 업데이트로 경로가 바뀌면 동작하지 않을 수 있습니다.</li>
+</ul>
+
+<h2>무엇을 저장하나요? (내 PC에만)</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th></th><th>윈도우</th><th>맥</th></tr></thead>
+  <tbody>
+    <tr><td>저장 위치</td><td><code>%APPDATA%\RollQuestHelper\accounts</code></td><td><code>~/Library/Application Support/RollQuestHelper/accounts</code></td></tr>
+  </tbody>
+</table></div>
+<p>저장하는 것:</p>
+<ul>
+  <li>계정 표시 이름·태그(<code>게임이름#태그</code>), 소환사 레벨, 프로필 아이콘 번호</li>
+  <li>미션 제목·설명·진행률·보상·마감 시각 (클라이언트가 준 값)</li>
+  <li>패스 레벨·경험치, 이벤트 패스 레벨·경험치</li>
+  <li>계정별 "판당 평균 경험치"를 계산하기 위한 기록: 읽은 시각, 그 사이 새로 끝난 경기 <strong>번호</strong>와 늘어난 경험치</li>
+  <li>화면의 <strong>이 계정 기록 지우기</strong> 버튼으로 계정 폴더의 파일을 바로 지울 수 있습니다.</li>
+</ul>
+<p><strong>저장하지 않는 것:</strong> 라이엇 비밀번호, 클라이언트 토큰, 쿠키, 채팅, 키 입력, 스크린샷, 위치, 이메일, 전화번호, 기기 지문.</p>
+
+<h2>연결 방식</h2>
+<ol>
+  <li>실행 중인 <code>LeagueClientUx</code> 프로세스의 실행 인자(<code>--app-port</code>, <code>--remoting-auth-token</code>) 또는 설치 폴더의 <code>lockfile</code>에서 <strong>로컬 API 포트와 임시 토큰</strong>을 찾습니다.</li>
+  <li><code>https://127.0.0.1:&lt;포트&gt;</code>로 <code>Authorization: Basic ...</code> 헤더와 함께 <strong>GET</strong>만 보냅니다. (자기 서명 인증서라서 검증을 건너뜁니다 — 로컬 루프백이기 때문입니다.)</li>
+  <li>클라이언트가 꺼져 있으면 아무것도 하지 않고 "클라이언트를 찾지 못했습니다"라고 알려 줍니다.</li>
+  <li>도우미 화면은 <code>http://127.0.0.1:&lt;포트&gt;/</code>로 열리는 로컬 웹 페이지입니다. 외부 글꼴·이미지·스크립트를 불러오지 않습니다.</li>
+</ol>
+
+<h2>직접 검증하는 방법</h2>
+<pre><code># 1) 저장소 어디에서도 외부 주소를 부르지 않는지 (로컬 주소만 나와야 함)
+grep -nE "https?://" helper/rollquest_helper.py helper/web/index.html
+#   → 127.0.0.1 / localhost 및 같은 와이파이용 주소만 나옵니다.
+
+# 2) 클라이언트로 나가는 요청이 GET 뿐인지
+grep -n "class LcuReader" -A 20 helper/rollquest_helper.py
+#   → method="GET" 한 곳뿐입니다.
+
+# 3) 쓰기 메서드 문자열이 없는지
+grep -nE '"POST"|"PUT"|"PATCH"|"DELETE"' helper/rollquest_helper.py
+#   → 아무것도 나오지 않습니다. (도우미 자체 화면 서버가 받는 /api/refresh 등은
+#     do_POST 라는 파이썬 메서드 이름으로 처리하며, 클라이언트로 보내는 요청이 아닙니다.)
+
+# 4) 실행 파일 없이 시험 돌리기 (실제 클라이언트 대신 가짜 LCU 서버로 시험)
+cd helper &amp;&amp; python tests/test_units.py &amp;&amp; python tests/test_e2e.py</code></pre>
+<ul>
+  <li>실행 중인 도우미가 밖으로 통신하는지 보려면: 작업 관리자/리소스 모니터(윈도우) 또는 <code>lsof -i</code>(맥)에서 <code>python</code>/<code>롤퀘스트도우미</code> 프로세스가 <strong>127.0.0.1 및 같은 와이파이 주소에만</strong> 연결하는 것을 확인할 수 있습니다.</li>
+  <li>5분 자동 읽기와 휴대폰 보기 모두 같은 GET 경로만 사용합니다.</li>
+</ul>
+
+<h2>웹 도구는요?</h2>
+<ul>
+  <li>웹 도구(<code>/rollquest/</code>, <code>/bxp/</code>, <code>/rollquest-app/</code>, <code>/web-mvp/</code>)는 모두 브라우저에서만 동작하는 정적 페이지이며, 입력한 내용은 브라우저의 localStorage에만 저장됩니다.</li>
+  <li>스크린샷 OCR은 브라우저 안에서 내장 모델로만 처리되고 이미지·인식 원문을 서버로 보내지 않습니다.</li>
+  <li>방문 통계는 Google Analytics 4로 익명 통계만 보내며(체험판 web-mvp는 사전 동의 후에만), 계정 별칭·미션 제목·OCR 원문·이미지는 전송하지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 보세요.</li>
+  <li>이 법적 고지 페이지들은 외부 글꼴·스크립트·광고·분석 태그를 불러오지 않습니다.</li>
+</ul>
+
+<h2>범위와 한계 (솔직하게)</h2>
+<ul>
+  <li><strong>체험 범위</strong>입니다. 라이엇 개발자 포털에 개인용 앱 <strong>RollQuest</strong>(App ID 930146, 2026-12-26 승인)로 등록된 소수(10명 미만) 체험용이며, 공개 배포 전에는 라이엇의 <strong>Production API 키</strong> 승인이 필요합니다.</li>
+  <li>공식 제품이 아니라 비공식 도구이며, 라이엇 게임즈의 보증을 받지 않습니다.</li>
+  <li>코드 서명 인증서를 사지 않았으므로 윈도우·맥에서 실행할 때 경고 창이 뜰 수 있습니다. (소스에서 직접 실행하거나 Actions 빌드 결과를 쓰는 방법도 있습니다.)</li>
+  <li>LCU는 비공식 API라 클라이언트 업데이트에 따라 미션 필드가 바뀌면 표시가 틀릴 수 있습니다. 화면 캡처와 함께 알려 주세요.</li>
+</ul>
+
+<h2>문제 신고</h2>
+<p>보안 문제나 원치 않는 동작을 발견하면 <a href="https://github.com/gka9796-sys/rollquest-helper/issues">GitHub Issues</a>에 알려 주세요. (공개 저장소이므로 비밀번호·토큰 같은 민감한 값을 본문에 적지 마세요.)</p>
+
+</article>
+<article data-lang="en" lang="en" hidden>
+
+<div class="doc-head">
+  <p class="eyebrow">Legal</p>
+  <h1>Security &amp; Transparency</h1>
+  <p class="meta">Effective date: 2026-12-30 · Applies to: RollQuest Helper (rollquest-helper) · RollQuest Overwolf app · web tools</p>
+</div>
+<p class="summary">This page states <strong>what RollQuest reads, what it stores, and what it never does</strong>. The desktop helper is 100% open source — you can verify every claim with the commands below.</p>
+
+<h2>At a glance</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Client access</td><td><strong>Read-only</strong> — only <strong>GET</strong> requests to the local League Client API (LCU). No POST, PUT, PATCH or DELETE code exists.</td></tr>
+    <tr><td>Connection scope</td><td><strong>Your PC only</strong> — <code>https://127.0.0.1:&lt;client port&gt;</code>. Nothing is sent outside.</td></tr>
+    <tr><td>Passwords</td><td><strong>Never asked, never received, never stored.</strong> There is no field for your Riot password.</td></tr>
+    <tr><td>Client credentials</td><td>The local API port and ephemeral token are read from the running client process / <code>lockfile</code> and kept <strong>in memory only</strong>. They change when the client restarts.</td></tr>
+    <tr><td>External transfers</td><td><strong>Zero</strong> — no account server, analytics, ads or telemetry in the apps.</td></tr>
+    <tr><td>Open source</td><td><strong>100% public</strong> (<a href="https://github.com/gka9796-sys/rollquest-helper">github.com/gka9796-sys/rollquest-helper</a>). Builds run only on free GitHub Actions runners from public scripts.</td></tr>
+    <tr><td>Game actions</td><td><strong>None</strong> — it never picks champions, queues, buys or chats, and draws no in-game overlay.</td></tr>
+    <tr><td>Other players' data</td><td><strong>None</strong> — no match analysis, MMR calculation or opponent lookups.</td></tr>
+    <tr><td>Phone view (optional)</td><td>A local page reachable only on the same Wi-Fi; a temporary address with an access key exists only while enabled and <strong>stops working the moment it is turned off</strong>. Read-only on the phone.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>What it reads (every LCU GET path)</h2>
+<p>This is the complete list from <code>LCU_ENDPOINTS</code> / <code>EVENT_ENDPOINTS</code> / <code>MATCH_ENDPOINTS</code> in <code>helper/rollquest_helper.py</code>.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Purpose</th><th>GET path</th></tr></thead>
+  <tbody>
+    <tr><td>My account display</td><td><code>/lol-summoner/v1/current-summoner</code></td></tr>
+    <tr><td>LoL missions</td><td><code>/lol-missions/v1/missions</code></td></tr>
+    <tr><td>LoL mission series</td><td><code>/lol-missions/v1/series</code></td></tr>
+    <tr><td>TFT objectives</td><td><code>/lol-objectives/v1/objectives/tft</code></td></tr>
+    <tr><td>TFT pass</td><td><code>/lol-tft-pass/v1/active-passes</code></td></tr>
+    <tr><td>LoL events</td><td><code>/lol-event-hub/v1/events</code></td></tr>
+    <tr><td>Event pass XP</td><td><code>/lol-event-hub/v1/events/{eventId}/reward-track/xp</code></td></tr>
+    <tr><td>Event pass reward list</td><td><code>/lol-event-hub/v1/events/{eventId}/reward-track/items</code></td></tr>
+    <tr><td>Recent match <strong>IDs only</strong> (to count games)</td><td><code>/lol-match-history/v1/products/lol/current-summoner/matches</code><br><code>/lol-match-history/v1/products/tft/{puuid}/matches</code></td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Match history is used only to count games and average XP per game: match IDs, game length/type. No match content or player info is stored.</li>
+  <li>The LCU is not an officially supported third-party API (local and unofficial), so a client update may change paths and break display.</li>
+</ul>
+
+<h2>What it stores (your PC only)</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th></th><th>Windows</th><th>macOS</th></tr></thead>
+  <tbody>
+    <tr><td>Location</td><td><code>%APPDATA%\RollQuestHelper\accounts</code></td><td><code>~/Library/Application Support/RollQuestHelper/accounts</code></td></tr>
+  </tbody>
+</table></div>
+<p>Stored:</p>
+<ul>
+  <li>Riot ID (<code>gameName#tagLine</code>), summoner level, profile icon id</li>
+  <li>Mission titles, descriptions, progress, rewards and expiry times (values from your client)</li>
+  <li>Pass level/XP and event pass level/XP</li>
+  <li>Per-account "average XP per game" inputs: read timestamps, newly finished match <strong>IDs</strong> and XP gained</li>
+  <li>The <strong>Delete this account's history</strong> button removes the account folder immediately.</li>
+</ul>
+<p><strong>Never stored:</strong> Riot password, client token, cookies, chat, keystrokes, screenshots, location, email, phone number, device fingerprint.</p>
+
+<h2>How it connects</h2>
+<ol>
+  <li>Reads the <strong>local API port and ephemeral token</strong> from the running <code>LeagueClientUx</code> process arguments (<code>--app-port</code>, <code>--remoting-auth-token</code>) or the install folder's <code>lockfile</code>.</li>
+  <li>Sends only <strong>GET</strong> requests to <code>https://127.0.0.1:&lt;port&gt;</code> with an <code>Authorization: Basic ...</code> header. (Certificate verification is skipped because this is a self-signed local loopback port.)</li>
+  <li>If the client is closed, it does nothing and says "client not found".</li>
+  <li>The helper UI is a local page at <code>http://127.0.0.1:&lt;port&gt;/</code>. It loads no external fonts, images or scripts.</li>
+</ol>
+
+<h2>How to verify it yourself</h2>
+<pre><code># 1) No external URLs anywhere (only local addresses should appear)
+grep -nE "https?://" helper/rollquest_helper.py helper/web/index.html
+#   → only 127.0.0.1 / localhost and the same-Wi-Fi address.
+
+# 2) Requests to the client are GET only
+grep -n "class LcuReader" -A 20 helper/rollquest_helper.py
+#   → a single method="GET".
+
+# 3) No write methods exist
+grep -nE '"POST"|"PUT"|"PATCH"|"DELETE"' helper/rollquest_helper.py
+#   → no output. (The helper's own UI server handles /api/refresh etc. in a Python
+#     do_POST method; that is not a request sent to the client.)
+
+# 4) Run the tests without a real client (fake LCU server)
+cd helper &amp;&amp; python tests/test_units.py &amp;&amp; python tests/test_e2e.py</code></pre>
+<ul>
+  <li>To watch the running helper's network use, check Task Manager / Resource Monitor (Windows) or <code>lsof -i</code> (macOS): the process connects only to <strong>127.0.0.1 and the same-Wi-Fi address</strong>.</li>
+  <li>Both the 5-minute auto refresh and the phone view use the same GET endpoints.</li>
+</ul>
+
+<h2>What about the web tools?</h2>
+<ul>
+  <li>The web tools (<code>/rollquest/</code>, <code>/bxp/</code>, <code>/rollquest-app/</code>, <code>/web-mvp/</code>) are static pages that run entirely in your browser; entries are stored only in your browser's localStorage.</li>
+  <li>Screenshot OCR runs in your browser with a bundled model and never uploads images or recognized text.</li>
+  <li>Website analytics uses Google Analytics 4 for anonymous statistics only (the web MVP only after opt-in) and never sends account aliases, mission titles, OCR text or images. See the <a href="privacy.html">Privacy Policy</a>.</li>
+  <li>These legal pages load no external fonts, scripts, ads or analytics tags.</li>
+</ul>
+
+<h2>Scope and honest limitations</h2>
+<ul>
+  <li><strong>Trial scope</strong>: registered on the Riot Developer Portal as a Personal app <strong>RollQuest</strong> (App ID 930146, approved 2026-12-26) for fewer than 10 testers; public distribution requires an approved Riot <strong>Production API key</strong>.</li>
+  <li>It is an unofficial tool, not endorsed by Riot Games.</li>
+  <li>No code-signing certificate has been purchased, so Windows/macOS may show a warning when running the build. (You can run from source or use GitHub Actions build outputs.)</li>
+  <li>Because the LCU is unofficial, a client update that changes mission fields may make the display inaccurate. Report it with a screenshot.</li>
+</ul>
+
+<h2>Report an issue</h2>
+<p>If you find a security issue or unwanted behavior, tell us at <a href="https://github.com/gka9796-sys/rollquest-helper/issues">GitHub Issues</a>. (It is a public repository — never include passwords or tokens.)</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="links">
+    <a href="../">RollQuest</a>
+    <a href="./privacy.html"><span class="l-ko">개인정보처리방침</span><span class="l-en">Privacy Policy</span></a>
+    <a href="./terms.html"><span class="l-ko">이용약관</span><span class="l-en">Terms of Use</span></a>
+    <a href="./security.html"><span class="l-ko">보안·투명성</span><span class="l-en">Security &amp; Transparency</span></a>
+    <a href="https://github.com/gka9796-sys/rollquest-helper/issues">GitHub Issues</a>
+  </div>
+  <p class="disc"><span class="l-ko">롤퀘스트(RollQuest)는 라이엇 게임즈(Riot Games)의 보증을 받지 않으며, 리그 오브 레전드 또는 롤퀘스트의 제작·운영에 공식적으로 관여한 사람의 견해나 의견을 반영하지 않습니다. Riot Games 및 관련 속성은 Riot Games, Inc.의 상표 또는 등록 상표입니다.</span><span class="l-en">RollQuest isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</span></p>
+  <p><span class="l-ko">시행일 2026-12-30 · 무료 비영리 개인 프로젝트</span><span class="l-en">Effective 2026-12-30 · free, non-commercial personal project</span></p>
+</footer>
+<script>
+(function () {
+  var KEY = 'rollquest.legal.lang';
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var navLang = (navigator.language || 'ko').toLowerCase();
+  var fallback = document.documentElement.getAttribute('lang') || 'ko';
+  var lang = saved || (navLang.indexOf('ko') === 0 ? 'ko' : 'en') || fallback;
+  function apply(l) {
+    document.documentElement.lang = l;
+    var blocks = document.querySelectorAll('main [data-lang]');
+    for (var i = 0; i < blocks.length; i++) {
+      blocks[i].hidden = blocks[i].getAttribute('data-lang') !== l;
+    }
+    var btns = document.querySelectorAll('[data-lang-btn]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-lang-btn') === l ? 'true' : 'false');
+    }
+    var ko = document.body.getAttribute('data-title-ko');
+    var en = document.body.getAttribute('data-title-en');
+    if (ko && en) document.title = (l === 'ko' ? ko : en);
+  }
+  var all = document.querySelectorAll('[data-lang-btn]');
+  for (var k = 0; k < all.length; k++) {
+    all[k].addEventListener('click', function () {
+      var l = this.getAttribute('data-lang-btn');
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+      apply(l);
+    });
+  }
+  apply(lang);
+})();
+</script>
+</body>
+</html>
