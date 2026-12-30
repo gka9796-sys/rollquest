@@ -1,6 +1,12 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><meta name="theme-color" content="#F3F2EA"><title>RollQuest — 화면 인식</title><link rel="stylesheet" href="style.css?v=20261229-3"><script src="analytics.js?v=20261229-3" defer></script><script src="ocr-core.js?v=20261229-3" defer></script><script src="ocr.js?v=20261229-3" defer></script></head>
-<body><main class="app"><header><div class="brand"><span class="logo">Q</span> ROLLQUEST</div><a class="outline" href="index.html">← 미션 보드</a></header>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><meta name="theme-color" content="#F3F2EA"><title>RollQuest — 화면 인식</title><link rel="stylesheet" href="style.css?v=20261230-1"><script src="analytics.js?v=20261229-3" defer></script><script src="ocr-core.js?v=20261229-3" defer></script><script src="ocr.js?v=20261229-3" defer></script></head>
+<body><main class="app"><header>
+  <div class="brand-group">
+    <div class="brand"><span class="logo">Q</span> RollQuest</div>
+    <a class="home-link" href="../">← 롤퀘스트 홈</a>
+  </div>
+  <a class="outline" href="index.html">← 미션 보드</a>
+</header>
 <h1 class="title">스크린샷으로 미션 등록</h1><p class="subtitle">미션 화면을 읽고 선택한 계정·게임으로 가져오세요.</p>
 <div class="layout"><section class="column"><div class="panel"><h2>1. 스크린샷 선택</h2><p id="ocrDestination" class="notice" role="status">가져올 계정 확인 중</p>
 <label id="dropzone" class="ocr-drop">이미지 파일 선택 또는 여기로 끌어오기<br><small>PNG, JPEG, WebP · 12MB 이하 · 붙여넣기(Ctrl/Cmd+V)</small><input type="file" id="ocrFile" accept="image/png,image/jpeg,image/webp"></label>
@@ -9,4 +15,10 @@
 <button class="primary" id="ocrRun" disabled>이미지 인식하기</button><p id="ocrStatus" role="status" aria-live="polite"></p></div>
 <div class="panel"><details><summary>텍스트로 인식하거나 수동 입력하기</summary><p class="tiny">인식이 어려운 경우 미션 화면의 텍스트를 직접 붙여넣어 주세요.</p><textarea id="ocrText" rows="5" maxlength="12000" placeholder="일일 미션&#10;게임 플레이 1 / 3 100 BXP D-3"></textarea><div class="controls"><button class="outline" id="ocrParse">텍스트 분석</button><button class="outline" id="ocrManual">빈 항목 추가</button></div></details></div></section>
 <section class="column"><div class="panel"><h2>2. 인식한 미션 확인</h2><p class="tiny">OCR은 잘못 읽을 수 있습니다. 제목·진행량·목표·마감일을 반드시 확인하세요. 상대 마감일은 한국 날짜 기준 추정값입니다.</p><form id="ocrForm" novalidate><div id="ocrRows"><p class="tiny">이미지를 인식하면 수정 가능한 항목이 표시됩니다.</p></div><div class="controls"><button type="submit" class="primary" id="ocrImport" disabled>선택 미션 가져오기</button></div></form><p id="ocrError" class="notice" role="alert" hidden></p></div></section></div>
-<footer>롤퀘스트 · 계정 로그인 없이 내 기기에 저장 <span>Riot Games의 공식 서비스가 아닙니다.</span><p>RollQuest is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.</p><button id="analyticsPrefs" class="quiet">방문 통계 설정</button><p id="rqAnalyticsStatus" class="tiny"></p><section id="analyticsConsent" class="panel" hidden><b>방문 통계 수집에 동의하시나요?</b><p>동의하면 방문일·기능 사용 횟수와 일반 브라우저·기기 정보가 Google Analytics를 통해 수집될 수 있습니다. 이미지·미션 원문·계정 별칭은 전송하지 않습니다. 거절해도 모든 기능을 이용할 수 있습니다.</p><div class="controls"><button id="analyticsAllow" class="primary">동의</button><button id="analyticsDeny" class="outline">거절</button></div></section></footer></main></body></html>
+<footer>롤퀘스트 · 계정 로그인 없이 내 기기에 저장 <span>Riot Games의 공식 서비스가 아닙니다.</span><p>RollQuest is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.</p><button id="analyticsPrefs" class="quiet">방문 통계 설정</button><p id="rqAnalyticsStatus" class="tiny"></p><section id="analyticsConsent" class="panel" hidden><b>방문 통계 수집에 동의하시나요?</b><p>동의하면 방문일·기능 사용 횟수와 일반 브라우저·기기 정보가 Google Analytics를 통해 수집될 수 있습니다. 이미지·미션 원문·계정 별칭은 전송하지 않습니다. 거절해도 모든 기능을 이용할 수 있습니다.</p><div class="controls"><button id="analyticsAllow" class="primary">동의</button><button id="analyticsDeny" class="outline">거절</button></div></section>
+  <nav class="hub-links" aria-label="롤퀘스트 허브">
+    <a href="../index.html">홈</a> · <a href="../web-mvp/">미션 보드</a> · <a href="../bxp/">마감 계산기</a> ·
+    <a href="../scanner.html">스크린샷 인식</a> · <a href="../app.html">체험판</a> · <a href="../rollquest-app/">미니앱</a> ·
+    <a href="../world/">14개 언어</a> · <a href="../legal/">법적 고지</a> · <a href="https://github.com/gka9796-sys/rollquest">GitHub</a>
+  </nav>
+</footer></main></body></html>

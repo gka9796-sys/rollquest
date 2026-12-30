@@ -3,15 +3,27 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, follow"><meta name="theme-color" content="#F3F2EA"><title>RollQuest — 오늘 1분</title>
-<link rel="stylesheet" href="style.css?v=20261229-3"><script src="analytics.js?v=20261229-3" defer></script><script src="ocr-core.js?v=20261229-3" defer></script><script src="app.js?v=20261229-3" defer></script>
+<link rel="stylesheet" href="style.css?v=20261230-1"><script src="analytics.js?v=20261229-3" defer></script><script src="ocr-core.js?v=20261229-3" defer></script><script src="app.js?v=20261229-3" defer></script>
 </head>
 <body>
 <main class="app">
-<header><div class="brand"><span class="logo">Q</span> ROLLQUEST</div><button id="accountButton" class="account" type="button">내 계정 ▾</button></header>
+<header>
+  <div class="brand-group">
+    <div class="brand"><span class="logo">Q</span> RollQuest</div>
+    <a class="home-link" href="../">← 롤퀘스트 홈</a>
+  </div>
+  <button id="accountButton" class="account" type="button">내 계정 ▾</button>
+</header>
 <div id="notice" role="status" aria-live="polite"></div>
 <section id="screen"></section>
 <nav aria-label="메인 메뉴" id="nav"></nav>
-<footer>롤퀘스트 · 스크린샷 OCR · 수동 기록 체험판 <span>Riot Games의 공식 서비스가 아닙니다.</span><p>RollQuest is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p><button id="analyticsPrefs" class="quiet">방문 통계 설정</button><p id="rqAnalyticsStatus" class="tiny"></p><section id="analyticsConsent" class="panel" hidden><b>방문 통계 수집에 동의하시나요?</b><p>동의하면 방문일·기능 사용 횟수와 일반 브라우저·기기 정보가 Google Analytics를 통해 수집될 수 있습니다. 이미지·미션 원문·계정 별칭은 전송하지 않습니다. 거절해도 모든 기능을 이용할 수 있습니다.</p><div class="controls"><button id="analyticsAllow" class="primary">동의</button><button id="analyticsDeny" class="outline">거절</button></div></section></footer>
+<footer>롤퀘스트 · 스크린샷 OCR · 수동 기록 체험판 <span>Riot Games의 공식 서비스가 아닙니다.</span><p>RollQuest is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p><button id="analyticsPrefs" class="quiet">방문 통계 설정</button><p id="rqAnalyticsStatus" class="tiny"></p><section id="analyticsConsent" class="panel" hidden><b>방문 통계 수집에 동의하시나요?</b><p>동의하면 방문일·기능 사용 횟수와 일반 브라우저·기기 정보가 Google Analytics를 통해 수집될 수 있습니다. 이미지·미션 원문·계정 별칭은 전송하지 않습니다. 거절해도 모든 기능을 이용할 수 있습니다.</p><div class="controls"><button id="analyticsAllow" class="primary">동의</button><button id="analyticsDeny" class="outline">거절</button></div></section>
+  <nav class="hub-links" aria-label="롤퀘스트 허브">
+    <a href="../index.html">홈</a> · <a href="../web-mvp/">미션 보드</a> · <a href="../bxp/">마감 계산기</a> ·
+    <a href="../scanner.html">스크린샷 인식</a> · <a href="../app.html">체험판</a> · <a href="../rollquest-app/">미니앱</a> ·
+    <a href="../world/">14개 언어</a> · <a href="../legal/">법적 고지</a> · <a href="https://github.com/gka9796-sys/rollquest">GitHub</a>
+  </nav>
+</footer>
 </main>
 <dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-title"><h2 id="modalTitle"></h2><button class="quiet" type="button" id="modalClose" aria-label="닫기">✕</button></div><div id="modalBody"></div><p id="modalError" role="alert" class="notice" hidden></p><div class="modal-actions"><button class="primary" value="save" id="modalSave">저장</button><button class="quiet" value="cancel" formnovalidate>취소</button></div></form></dialog>
 <input type="file" id="importFile" accept=".json,application/json" hidden>

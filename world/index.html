@@ -11,8 +11,8 @@
   gtag('config', 'G-P548PBEVTQ');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QuestHub — choose your language</title>
-<meta name="description" content="QuestHub: a fan-made prototype that keeps League of Legends and TFT battle pass and event missions on one screen. Available in 14 languages.">
+<title>RollQuest — choose your language</title>
+<meta name="description" content="RollQuest: a fan-made prototype that keeps League of Legends and TFT battle pass and event missions on one screen. Available in 14 languages.">
 <meta name="theme-color" content="#0b0f17">
 <link rel="canonical" href="https://gka9796-sys.github.io/rollquest/world/en/">
   <link rel="alternate" hreflang="en" href="https://gka9796-sys.github.io/rollquest/world/en/">
@@ -78,6 +78,8 @@ details.q ol li{margin:3px 0}
 .disc{font-size:12.8px;color:var(--dim);border-top:1px solid var(--line);padding:18px 0 8px;line-height:1.65}
 footer.site{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 44px;color:var(--dim);font-size:13px}
 footer.site .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.hub-links { margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 2; text-wrap: balance; }
+.hub-links a { color: inherit; white-space: nowrap; text-underline-offset: 3px; }
 .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .langs a{font-size:12.5px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--soft)}
 .langs a[aria-current]{border-color:var(--accent);color:#c9d4ff}
@@ -90,7 +92,7 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="https://gka9796-sys.github.io/rollquest/world/en/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f17" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.2 4.2L19 6.6"/></svg></span><span>QuestHub<small>LoL · TFT mission tracker</small></span></a>
+  <a class="brand" href="https://gka9796-sys.github.io/rollquest/world/en/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f17" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.2 4.2L19 6.6"/></svg></span><span>RollQuest<small>LoL · TFT mission tracker</small></span></a>
 </div></header>
 <main class="wrap">
   <section class="hero">
@@ -116,9 +118,16 @@ footer.site .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify
       <a href="https://gka9796-sys.github.io/rollquest/world/th/"><b>ไทย</b><span>th</span></a>
     </div>
   </section>
-  <p class="disc">QuestHub is a non-commercial prototype made by an individual. It is not operated, endorsed by or affiliated with Riot Games. League of Legends and Teamfight Tactics are trademarks of Riot Games, Inc.</p>
+  <p class="disc">RollQuest is a non-commercial prototype made by an individual. It is not operated, endorsed by or affiliated with Riot Games. League of Legends and Teamfight Tactics are trademarks of Riot Games, Inc.</p>
 </main>
-<footer class="site"><div class="wrap"><div class="row"><span>QuestHub · Updated 6 December 2026</span><span>Prototype stage</span></div></div></footer>
+<footer class="site"><div class="wrap">
+  <div class="row"><span>RollQuest · Updated 6 December 2026</span><span>Prototype stage</span></div>
+  <nav class="hub-links" aria-label="롤퀘스트 허브" lang="ko">
+    <a href="../index.html">홈</a> · <a href="../web-mvp/">미션 보드</a> · <a href="../bxp/">마감 계산기</a> ·
+    <a href="../scanner.html">스크린샷 인식</a> · <a href="../app.html">체험판</a> · <a href="../rollquest-app/">미니앱</a> ·
+    <a href="../world/">14개 언어</a> · <a href="../legal/">법적 고지</a> · <a href="https://github.com/gka9796-sys/rollquest">GitHub</a>
+  </nav>
+</div></footer>
 <script>
 (function(){
   var map={'ko':'ko','en':'en','ja':'ja','zh-cn':'zh-cn','zh-tw':'zh-tw','es':'es','pt-br':'pt-br','vi':'vi','fr':'fr','de':'de','ru':'ru','tr':'tr','pl':'pl','th':'th'};

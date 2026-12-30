@@ -571,7 +571,7 @@ var GAMES = {
     passName:'격전의 시리즈 패스',
     passFull:'격전(Worlds) 시리즈 패스 예시',
     xpName:'BXP',
-    stepXp:500, perGameXp:250, maxLevel:48,
+    stepXp:500, perGameXp:45.5, maxLevel:48,
     defaultCalc:{ cur:24, goal:48, min:30 },
     progressEnd:'2027-01-06T16:59:00+09:00',
     claimEnd:'2027-01-07T16:59:00+09:00',
@@ -974,7 +974,7 @@ function updateCalcUI(bump){
   }
   $('resMin').textContent = c.today === 0 ? '0분' : fmtMins(c.mins);
   $('resSub').textContent = c.rem === 0 ? '목표 레벨 달성! 남은 판 0판' : ('총 ' + c.games + '판 남음 · ' + c.days + '일 기준 (단계당 ' + fmtNum(G.stepXp) + ' ' + G.xpName + ' · 판당 ' + fmtNum(G.perGameXp) + ')');
-  $('calcNote').innerHTML = '계산: 필요 XP = (목표 − 현재) × ' + fmtNum(G.stepXp) + ' → 총 판수 = ⌈필요 XP ÷ ' + fmtNum(G.perGameXp) + '⌉ → 오늘 판수 = ⌈총 판수 ÷ 남은 일수⌉.<br><b>예시 기준값</b>이라 실제 패스와 다를 수 있어요 · ' + esc(G.sourceNote);
+  $('calcNote').innerHTML = '계산: 필요 XP = (목표 − 현재) × ' + fmtNum(G.stepXp) + ' → 총 판수 = ⌈필요 XP ÷ ' + fmtNum(G.perGameXp) + '⌉ → 오늘 판수 = ⌈총 판수 ÷ 남은 일수⌉.<br><b>예시 기준값</b>(승리·파티 보너스, 미션 보상 제외)이라 실제 패스와 다를 수 있어요 · ' + esc(G.sourceNote);
 }
 function onSliderChange(which){
   var g = S.game, G = GAMES[g], c = S.calc[g];
