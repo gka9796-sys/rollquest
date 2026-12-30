@@ -205,6 +205,25 @@ input[type=range]::-moz-range-thumb{ width:24px; height:24px; border-radius:50%;
 input[type=range]:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:10px; }
 .calc-note{ margin:8px 0 0; font-size:12px; color:var(--faint); line-height:1.45; }
 .calc-note b{ color:var(--muted); font-weight:700; }
+/* ── 계산기: 일일·주간 미션 보상 차감(선택) ── */
+.mission-opt{ margin-top:12px; padding:6px 12px 10px; border-radius:16px; border:1px solid rgba(130,190,220,.18); background:rgba(8,20,36,.55); }
+.mo-toggle{ display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; position:relative; }
+.mo-toggle input{ position:absolute; opacity:0; width:1px; height:1px; margin:0; }
+.mo-sw{ width:46px; height:28px; border-radius:999px; background:rgba(169,188,214,.24); position:relative; flex:none; transition:background .2s; }
+.mo-sw::after{ content:''; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#DCE9F8; transition:transform .2s; }
+.mo-toggle input:checked + .mo-sw{ background:var(--em-strong); }
+.mo-toggle input:checked + .mo-sw::after{ transform:translateX(18px); background:#fff; }
+.mo-toggle input:focus-visible + .mo-sw{ outline:2px solid var(--gold); outline-offset:2px; }
+.mo-label{ font-size:13.5px; font-weight:700; color:#E6EFFC; }
+.mo-fields{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px; }
+.mo-f{ min-width:0; font-size:12px; color:var(--muted); font-weight:600; }
+.mo-in{ display:flex; align-items:center; gap:5px; margin-top:3px; }
+.mo-in input{ width:100%; min-width:0; height:44px; padding:0 8px; border-radius:10px; border:1px solid rgba(130,190,220,.28); background:rgba(7,16,30,.8); color:#fff; font-family:var(--fnum); font-size:20px; font-weight:700; text-align:right; }
+.mo-in input:focus-visible{ outline:2px solid var(--gold); outline-offset:1px; }
+.mo-in i{ font-style:normal; font-size:11.5px; font-weight:600; color:var(--faint); white-space:nowrap; }
+.mo-res{ margin:8px 0 0; font-size:12.5px; color:#D3E0F2; line-height:1.5; }
+.mo-res b{ color:var(--gold); font-weight:800; }
+.mo-res .mo-dim{ color:var(--faint); }
 
 /* ── 미션 보드 ── */
 .gauge{ margin-top:0; }
@@ -443,6 +462,18 @@ input[type=range]:focus-visible{ outline:2px solid var(--gold); outline-offset:2
             <div class="calc-sub" id="resSub">총 12판 남음 · 7일 기준</div>
           </div>
         </div>
+        <div class="mission-opt" id="missionOpt">
+          <label class="mo-toggle">
+            <input type="checkbox" id="optMission" role="switch" aria-label="일일·주간 미션 보상 차감">
+            <span class="mo-sw" aria-hidden="true"></span>
+            <span class="mo-label">일일·주간 미션 보상 차감</span>
+          </label>
+          <div class="mo-fields" id="moFields" hidden>
+            <label class="mo-f"><span>일일 미션 보상</span><span class="mo-in"><input id="inMd" type="number" inputmode="numeric" min="0" max="5000" step="10" value="100" aria-label="일일 미션 보상"><i id="uMd">BXP/일</i></span></label>
+            <label class="mo-f"><span>주간 미션 보상</span><span class="mo-in"><input id="inMw" type="number" inputmode="numeric" min="0" max="20000" step="100" value="1000" aria-label="주간 미션 보상"><i id="uMw">BXP/주</i></span></label>
+          </div>
+          <p class="mo-res" id="resMission">미션 포함 현실 판수: 오늘 33판 · 총 227판</p>
+        </div>
         <div class="sliders">
           <label class="slider">
             <span class="sl-top"><span>현재 레벨</span><output id="vCur">24</output></span>
@@ -654,12 +685,23 @@ var S = {
   muted: lsGet('rqm.sfx.muted') === '1',
   nowOverride: null
 };
+// 일일·주간 미션 보상 기본값 = 이 게임의 미션 목록(예시 데이터)에서 해당 분류의 xp 합계 (LoL 일일 100·주간 1,000 / TFT 일일 150·주간 2,300)
+function defaultMissionXp(g, cat){
+  var ms = GAMES[g].missions, sum = 0;
+  for(var i=0;i<ms.length;i++) if(ms[i].cat === cat && ms[i].xp > 0) sum += ms[i].xp;
+  return sum;
+}
 function loadCalc(g){
-  var d = GAMES[g].defaultCalc, c = { cur:d.cur, goal:d.goal, min:d.min, days:0 };
+  var d = GAMES[g].defaultCalc, c = { cur:d.cur, goal:d.goal, min:d.min, days:0, mon:0, md:defaultMissionXp(g,'daily'), mw:defaultMissionXp(g,'weekly') };
   var cur = parseInt(lsGet('rqm.calc.'+g+'.cur'),10); if(!isNaN(cur)) c.cur = cur;
   var goal = parseInt(lsGet('rqm.calc.'+g+'.goal'),10); if(!isNaN(goal)) c.goal = goal;
   var min = parseInt(lsGet('rqm.calc.'+g+'.min'),10); if(!isNaN(min)) c.min = min;
   var days = parseInt(lsGet('rqm.calc.'+g+'.days'),10); if(!isNaN(days)) c.days = days;
+  c.mon = lsGet('rqm.calc.'+g+'.mon') === '1' ? 1 : 0;
+  var md = parseInt(lsGet('rqm.calc.'+g+'.md'),10); if(!isNaN(md)) c.md = md;
+  var mw = parseInt(lsGet('rqm.calc.'+g+'.mw'),10); if(!isNaN(mw)) c.mw = mw;
+  if(c.md<0) c.md=0; if(c.md>100000) c.md=100000;
+  if(c.mw<0) c.mw=0; if(c.mw>100000) c.mw=100000;
   if(c.cur<0) c.cur=0; if(c.cur>=GAMES[g].maxLevel) c.cur=GAMES[g].maxLevel-1;
   if(c.goal<1) c.goal=1; if(c.goal>GAMES[g].maxLevel) c.goal=GAMES[g].maxLevel;
   if(c.cur>=c.goal) c.cur=Math.max(0,c.goal-1);
@@ -753,7 +795,19 @@ function calcFor(g, c, now){
   var today = games === 0 ? 0 : Math.ceil(games / days);
   var mins = today * c.min;
   var pct = goal>0 ? Math.min(100, Math.round(cur/goal*100)) : 0;
-  return { cur:cur, goal:goal, rem:rem, needXp:needXp, games:games, days:days, today:today, mins:mins, pct:pct, min:c.min };
+  // 일일·주간 미션 보상 차감(선택): 일일은 남은 일수만큼, 주간은 7일마다 1회 챙긴다고 보고 필요 XP에서 뺀다
+  var md = (typeof c.md === 'number' && c.md >= 0) ? c.md : defaultMissionXp(g, 'daily');
+  var mw = (typeof c.mw === 'number' && c.mw >= 0) ? c.mw : defaultMissionXp(g, 'weekly');
+  var weeks = Math.max(1, Math.ceil(days / 7));
+  var missionXp = Math.min(needXp, md * days + mw * weeks);
+  var needAfter = Math.max(0, needXp - missionXp);
+  var gamesWith = needAfter === 0 ? 0 : Math.ceil(needAfter / G.perGameXp);
+  var todayWith = gamesWith === 0 ? 0 : Math.ceil(gamesWith / days);
+  var minsWith = todayWith * c.min;
+  var mon = c.mon === 1;
+  return { cur:cur, goal:goal, rem:rem, needXp:needXp, games:games, days:days, today:today, mins:mins, pct:pct, min:c.min,
+           mon:mon, md:md, mw:mw, weeks:weeks, missionXp:missionXp, needAfter:needAfter, gamesWith:gamesWith, todayWith:todayWith, minsWith:minsWith,
+           showToday: mon ? todayWith : today, showGames: mon ? gamesWith : games, showMins: mon ? minsWith : mins };
 }
 function computeMood(g, now){
   var G = GAMES[g], ms = G.missions, done = 0, urgent = false, passUnchecked = false;
@@ -912,9 +966,9 @@ function renderHome(){
   img.alt = '퀘몽 — ' + ({normal:'평온', hype:'신남', hurry:'조급', done:'완료'}[mood]) + ' 표정';
   var title, sub;
   if(mood === 'done'){ title = '오늘 미션 완료!'; sub = '패스 보상은 수령 기한 안에 꼭 챙기세요.'; }
-  else if(mood === 'hurry'){ title = '마감이 코앞이에요!'; sub = '오늘 ' + c.today + '판, 지금 시작하면 늦지 않아요.'; }
-  else if(mood === 'hype'){ title = '벌써 ' + done + '개 완료!'; sub = '오늘 ' + c.today + '판 더 채우면 페이스 유지!'; }
-  else { title = '게임 켜기 전 1분!'; sub = '오늘 ' + c.today + '판이면 마감까지 넉넉해요.'; }
+  else if(mood === 'hurry'){ title = '마감이 코앞이에요!'; sub = '오늘 ' + c.showToday + '판, 지금 시작하면 늦지 않아요.'; }
+  else if(mood === 'hype'){ title = '벌써 ' + done + '개 완료!'; sub = '오늘 ' + c.showToday + '판 더 채우면 페이스 유지!'; }
+  else { title = '게임 켜기 전 1분!'; sub = '오늘 ' + c.showToday + '판이면 마감까지 넉넉해요.'; }
   $('heroTitle').textContent = title;
   $('heroSub').textContent = sub;
   $('heroPass').innerHTML = '<span class="hp-tag">' + esc(G.badge) + '</span><span>' + esc(G.passName) + '</span>';
@@ -952,7 +1006,42 @@ function syncSliders(){
   $('vMin').innerHTML = c.min + '<i>분</i>';
   $('vDays').innerHTML = c.days + '<i>일</i>';
   paintRange(slCur); paintRange(slGoal); paintRange(slMin); paintRange(slDays);
+  syncMissionUI();
 }
+/* ── 미션 차감 토글·입력 ── */
+function syncMissionUI(){
+  var g = S.game, G = GAMES[g], c = S.calc[g];
+  var md = (typeof c.md === 'number' && c.md >= 0) ? c.md : defaultMissionXp(g, 'daily');
+  var mw = (typeof c.mw === 'number' && c.mw >= 0) ? c.mw : defaultMissionXp(g, 'weekly');
+  $('optMission').checked = c.mon === 1;
+  $('moFields').hidden = c.mon !== 1;
+  if(parseInt($('inMd').value,10) !== md) $('inMd').value = md;
+  if(parseInt($('inMw').value,10) !== mw) $('inMw').value = mw;
+  $('uMd').textContent = G.xpName + '/일';
+  $('uMw').textContent = G.xpName + '/주';
+}
+function applyMissionInputs(){
+  var g = S.game, c = S.calc[g];
+  var md = parseInt($('inMd').value,10), mw = parseInt($('inMw').value,10);
+  if(!isNaN(md)) c.md = clamp(md, 0, 100000);
+  if(!isNaN(mw)) c.mw = clamp(mw, 0, 100000);
+  lsSet('rqm.calc.'+g+'.md', c.md);
+  lsSet('rqm.calc.'+g+'.mw', c.mw);
+  updateCalcUI(true);
+}
+$('optMission').addEventListener('change', function(){
+  var g = S.game, c = S.calc[g];
+  c.mon = this.checked ? 1 : 0;
+  lsSet('rqm.calc.'+g+'.mon', c.mon);
+  Sfx.tap();
+  $('moFields').hidden = !c.mon;
+  updateCalcUI(true);
+});
+['inMd','inMw'].forEach(function(id){
+  var el = $(id);
+  el.addEventListener('input', function(){ if(el.value === '') return; applyMissionInputs(); });
+  el.addEventListener('change', function(){ if(el.value === '') el.value = '0'; applyMissionInputs(); syncMissionUI(); });
+});
 function paintRange(el){
   var mn = +el.min, mx = +el.max, v = +el.value;
   var p = mx > mn ? ((v-mn)/(mx-mn))*100 : 0;
@@ -967,14 +1056,25 @@ function updateCalcUI(bump){
   $('ringArc').setAttribute('stroke-dasharray', circ.toFixed(2));
   $('ringArc').style.strokeDashoffset = (circ * (1 - c.pct/100)).toFixed(2);
   var todayEl = $('resToday');
-  var tText = c.today === 0 ? '목표 달성!' : '오늘 ' + c.today + '판';
+  var tText = c.showToday === 0 ? '목표 달성!' : '오늘 ' + c.showToday + '판';
   if(todayEl.textContent !== tText){
     todayEl.textContent = tText;
     if(bump){ todayEl.classList.remove('bump'); void todayEl.offsetWidth; todayEl.classList.add('bump'); }
   }
-  $('resMin').textContent = c.today === 0 ? '0분' : fmtMins(c.mins);
-  $('resSub').textContent = c.rem === 0 ? '목표 레벨 달성! 남은 판 0판' : ('총 ' + c.games + '판 남음 · ' + c.days + '일 기준 (단계당 ' + fmtNum(G.stepXp) + ' ' + G.xpName + ' · 판당 ' + fmtNum(G.perGameXp) + ')');
-  $('calcNote').innerHTML = '계산: 필요 XP = (목표 − 현재) × ' + fmtNum(G.stepXp) + ' → 총 판수 = ⌈필요 XP ÷ ' + fmtNum(G.perGameXp) + '⌉ → 오늘 판수 = ⌈총 판수 ÷ 남은 일수⌉.<br><b>예시 기준값</b>(승리·파티 보너스, 미션 보상 제외)이라 실제 패스와 다를 수 있어요 · ' + esc(G.sourceNote);
+  $('resMin').textContent = c.showToday === 0 ? '0분' : fmtMins(c.showMins);
+  $('resSub').textContent = c.rem === 0 ? '목표 레벨 달성! 남은 판 0판' : (c.mon
+    ? ('총 ' + c.gamesWith + '판 남음 · ' + c.days + '일 기준 (필요 ' + fmtNum(c.needXp) + ' − 미션 ' + fmtNum(c.missionXp) + ' = ' + fmtNum(c.needAfter) + ' ' + G.xpName + ' ÷ 판당 ' + fmtNum(G.perGameXp) + ')')
+    : ('총 ' + c.games + '판 남음 · ' + c.days + '일 기준 (단계당 ' + fmtNum(G.stepXp) + ' ' + G.xpName + ' · 판당 ' + fmtNum(G.perGameXp) + ')'));
+  var note = '계산: 필요 XP = (목표 − 현재) × ' + fmtNum(G.stepXp) + ' → 총 판수 = ⌈필요 XP ÷ ' + fmtNum(G.perGameXp) + '⌉ → 오늘 판수 = ⌈총 판수 ÷ 남은 일수⌉.';
+  if(c.mon) note += '<br><b>미션 차감 적용</b>: 일일 ' + fmtNum(c.md) + ' × ' + c.days + '일 + 주간 ' + fmtNum(c.mw) + ' × ' + c.weeks + '주 = ' + fmtNum(c.missionXp) + ' ' + G.xpName + '를 필요 XP에서 빼고 다시 계산했어요.';
+  note += '<br><b>예시 기준값</b>(승리·파티 보너스, 미션 보상 ' + (c.mon ? '포함' : '제외') + ')이라 실제 패스와 다를 수 있어요 · ' + esc(G.sourceNote);
+  $('calcNote').innerHTML = note;
+  var rm = $('resMission');
+  if(c.mon){
+    rm.innerHTML = '<b>미션 포함 현실 판수 적용 중</b> · 미션 보상 ' + fmtNum(c.missionXp) + ' ' + G.xpName + ' 차감(일일 ' + fmtNum(c.md) + '×' + c.days + '일 + 주간 ' + fmtNum(c.mw) + '×' + c.weeks + '주) · 미션 제외 시 오늘 ' + c.today + '판 · 총 ' + c.games + '판';
+  } else {
+    rm.innerHTML = '미션 포함 현실 판수: <b>오늘 ' + c.todayWith + '판</b> · 총 ' + c.gamesWith + '판 <span class="mo-dim">(일일 ' + fmtNum(c.md) + '×' + c.days + '일 + 주간 ' + fmtNum(c.mw) + '×' + c.weeks + '주 = ' + fmtNum(c.missionXp) + ' ' + G.xpName + ' 차감 · 토글을 켜면 이 기준으로 계산)</span>';
+  }
 }
 function onSliderChange(which){
   var g = S.game, G = GAMES[g], c = S.calc[g];
@@ -1275,15 +1375,15 @@ function buildShareCard(g, withImg){
   // 오늘 판수
   x.textAlign = 'left';
   x.font = '600 30px ' + F_BODY; x.fillStyle = '#A9BCD6'; x.fillText('오늘 이만큼 하면 돼요', 470, 696);
-  var bigT = c.today === 0 ? '목표 달성!' : c.today + '판';
-  x.font = (c.today === 0 ? '400 82px ' : '400 104px ') + F_DISPLAY; x.fillStyle = '#FFFFFF'; x.fillText(bigT, 470, 792);
+  var bigT = c.showToday === 0 ? '목표 달성!' : c.showToday + '판';
+  x.font = (c.showToday === 0 ? '400 82px ' : '400 104px ') + F_DISPLAY; x.fillStyle = '#FFFFFF'; x.fillText(bigT, 470, 792);
   var tw = x.measureText(bigT).width;
-  if(c.today > 0){
+  if(c.showToday > 0){
     x.font = '800 44px ' + F_BODY; x.fillStyle = '#34E0A1';
-    if(470 + tw + 26 < 880) x.fillText(fmtMins(c.mins), 470 + tw + 24, 786);
+    if(470 + tw + 26 < 880) x.fillText(fmtMins(c.showMins), 470 + tw + 24, 786);
   }
   x.font = '600 30px ' + F_BODY; x.fillStyle = '#C9D8EC';
-  x.fillText('총 ' + c.games + '판 남음 · 마감까지 ' + c.days + '일', 470, 844);
+  x.fillText('총 ' + c.showGames + '판 남음 · 마감까지 ' + c.days + '일', 470, 844);
 
   // 미션 진행 바
   x.font = '700 30px ' + F_BODY; x.fillStyle = '#EAF2FF';
